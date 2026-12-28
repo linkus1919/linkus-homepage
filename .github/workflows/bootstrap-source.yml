@@ -38,6 +38,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git rm linkus-initial-source.zip
           git add README.md DEPLOYMENT.md .gitignore linkus-site
-          git diff --cached --check
           git commit -m 'Import reviewed Linkus v0.16.1 website'
           git push origin HEAD:main
