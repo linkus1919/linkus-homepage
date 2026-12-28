@@ -140,12 +140,56 @@
     if(focus)tab.focus();
   }
 
+  function selectStoriesTab(tab,focus=false){
+    const root=tab.closest('[data-stories-component]');
+    all('[data-stories-tab]',root).forEach(item=>{
+      const selected=item===tab;
+      item.setAttribute('aria-selected',String(selected));
+      item.tabIndex=selected?0:-1;
+      one('#'+item.dataset.storiesTab,root).hidden=!selected;
+    });
+    if(focus)tab.focus();
+  }
+
+  function showStories(panel){
+    const cards=all('[data-story-card]',panel);
+    const limit=Number(panel.dataset.limit||8);
+    cards.forEach((card,index)=>card.hidden=index>=limit);
+    one('[data-stories-more]',panel).hidden=cards.length<=limit;
+  }
+
+  function initStories(){
+    const root=one('[data-stories-component]');
+    if(!root)return;
+    one('[data-stories-tabs]',root).setAttribute('role','tablist');
+    const tabs=all('[data-stories-tab]',root);
+    tabs.forEach(tab=>{
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-controls',tab.dataset.storiesTab);
+    });
+    all('[data-stories-panel]',root).forEach(panel=>{
+      panel.setAttribute('role','tabpanel');
+      panel.tabIndex=0;
+      showStories(panel);
+    });
+    const fragment=standalone?location.hash.split('#')[2]:location.hash.slice(1);
+    const target=document.getElementById(fragment||'');
+    const panel=target?.closest('[data-stories-panel]');
+    if(panel&&target.matches('[data-story-card]')){
+      const index=all('[data-story-card]',panel).indexOf(target);
+      panel.dataset.limit=String(Math.max(Number(panel.dataset.limit||8),Math.ceil((index+1)/8)*8));
+      showStories(panel);
+    }
+    selectStoriesTab(tabs.find(tab=>tab.dataset.storiesTab===panel?.id)||tabs[0]);
+  }
+
   function showPage(initial=false){
     if(!standalone){
       currentRoute=location.pathname;
       prepareLinks();
       filterContent();
       filterEmployers();
+      initStories();
       initCounters();
       one('[data-home-hero]')?.setAttribute('data-enhanced','');
       return;
@@ -169,6 +213,7 @@
     prepareLinks();
     filterContent();
     filterEmployers();
+    initStories();
     initCounters();
     one('[data-home-hero]')?.setAttribute('data-enhanced','');
     if(parts[1]){
@@ -180,6 +225,22 @@
   }
 
   document.addEventListener('click',event=>{
+    const storiesTab=event.target.closest('[data-stories-tab]');
+    if(storiesTab){
+      event.preventDefault();selectStoriesTab(storiesTab);
+      const fragment=storiesTab.dataset.storiesTab;
+      const hash=standalone?'#'+currentRoute+'#'+fragment:'#'+fragment;
+      history.replaceState(null,'',hash);
+      return;
+    }
+    const storiesMore=event.target.closest('[data-stories-more]');
+    if(storiesMore){
+      const panel=storiesMore.closest('[data-stories-panel]');
+      const limit=Number(panel.dataset.limit||8);
+      panel.dataset.limit=String(limit+8);showStories(panel);
+      all('[data-story-card]',panel)[limit]?.focus({preventScroll:true});
+      return;
+    }
     const sceneButton=event.target.closest('[data-hero-select]');
     if(sceneButton){
       const root=sceneButton.closest('[data-home-hero]');
@@ -238,6 +299,13 @@
   document.addEventListener('input',event=>{if(event.target.id==='content-search')filterContent();if(event.target.matches('[data-employer-search]'))filterEmployerDirectory(event.target.closest('[data-employer-directory]'),true);});
   document.addEventListener('change',event=>{if(['cohort-filter','selection-filter'].includes(event.target.id))filterContent();if(event.target.matches('[data-employer-sort]'))filterEmployerDirectory(event.target.closest('[data-employer-directory]'),true);});
   document.addEventListener('keydown',event=>{
+    const storyTab=event.target.closest('[data-stories-tab]');
+    if(storyTab&&['ArrowLeft','ArrowRight','Home','End',' '].includes(event.key)){
+      const tabs=all('[data-stories-tab]',storyTab.closest('[data-stories-component]'));
+      const i=tabs.indexOf(storyTab),last=tabs.length-1;
+      const next=event.key==='Home'?0:event.key==='End'?last:event.key===' '?i:(i+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      event.preventDefault();tabs[next].click();tabs[next].focus();return;
+    }
     const tab=event.target.closest('[data-network-tab]');
     if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
     const tabs=all('[data-network-tab]',tab.closest('[data-network-component]'));

@@ -60,6 +60,25 @@ body{font-size:16px}
 .story-card>p{font-size:17px;color:#465d6f;margin:22px 0 24px;line-height:1.85}
 .story-credit{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);color:#546b7e}
 .story-credit span{color:#627889}
+.story-text p{font-size:17px;color:#465d6f;margin:20px 0;line-height:1.85;overflow-wrap:anywhere}
+.story-card{scroll-margin-top:110px}
+.story-card.story-card--text{border-top:3px solid #5eaae6}
+.story-body .story-project{font-size:14px;font-weight:600;color:#627889;margin:18px 0 0;line-height:1.6}
+.story-project+h3{margin-top:12px}
+.story-read{align-self:flex-start;margin:0 0 24px}
+.stories-tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.stories-tabs a{display:inline-flex;align-items:center;min-height:58px;border-bottom:3px solid transparent;font-size:21px;font-weight:700;color:var(--muted);padding:10px 4px 17px}
+.stories-tabs a[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue)}
+.stories-tabs a:focus-visible,[data-stories-panel]:focus-visible{outline:3px solid #86c7ff;outline-offset:5px}
+.stories-panel-heading{margin-bottom:26px}
+.stories-panel-heading h2{font-size:28px;line-height:1.4}
+.stories-panel-heading p{margin-top:12px;color:var(--muted)}
+.stories-empty{padding:52px 28px;background:#f5f9fc;border:1px solid var(--line);border-radius:16px;text-align:center}
+.stories-empty h3{font-size:23px}
+.stories-empty p{color:var(--muted);margin-top:12px}
+.stories-more{display:flex;justify-content:center;margin-top:30px}
+[data-stories-panel]+[data-stories-panel]:not([role]){margin-top:48px}
+@media(max-width:760px){.stories-tabs{gap:26px;margin-bottom:28px}.stories-tabs a{font-size:19px}.stories-panel-heading h2{font-size:25px}.stories-empty{padding:36px 22px}}
 .intro-note{margin:16px 0 30px;color:var(--muted)}
 .schedule-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .schedule-grid>div{padding:32px;border-right:1px solid var(--line);background:#f9fbfd}
