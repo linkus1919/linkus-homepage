@@ -1,0 +1,74 @@
+name: Deploy Linkus to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'linkus-site/**'
+      - '.github/workflows/deploy.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'linkus-site/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: linkus-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Set up JavaScript syntax checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the reviewed website
+        run: python linkus-site/scripts/build.py --skip-standalone
+      - name: Check JavaScript and deployment files
+        run: |
+          node --check linkus-site/src/site.js
+          python linkus-site/scripts/check_deploy.py
+      - name: Read the current GitHub Pages URL
+        id: pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Prepare paths for the actual Pages address
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          base_url="${PAGES_BASE_URL:-https://linkus1919.github.io/linkus-homepage}"
+          python linkus-site/scripts/prepare_pages.py --base-url "$base_url" --output "$RUNNER_TEMP/linkus-pages"
+          python linkus-site/scripts/check_deploy.py --dist "$RUNNER_TEMP/linkus-pages" --base-url "$base_url"
+      - name: Upload the website only
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/linkus-pages
+          include-hidden-files: true
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
