@@ -1,0 +1,43 @@
+name: Import reviewed Linkus source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify and extract reviewed source
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, stat, zipfile
+          archive = pathlib.Path('linkus-initial-source.zip')
+          expected = '68fcfe4c678e89fe027055e4eb6ef1041c2a877861adf405d12e972483f32c21'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected, 'Archive checksum mismatch'
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.infolist()) == 338
+              assert sum(i.file_size for i in z.infolist()) < 100_000_000
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  assert not p.is_absolute() and '..' not in p.parts
+                  assert p.parts[0] == 'linkus-site' or str(p) in {'README.md', 'DEPLOYMENT.md', '.gitignore'}
+                  assert '.git' not in p.parts and '.github' not in p.parts
+                  assert not stat.S_ISLNK(item.external_attr >> 16)
+              z.extractall('.')
+          PY
+      - name: Validate website
+        run: |
+          python3 linkus-site/scripts/build.py --skip-standalone
+          node --check linkus-site/src/site.js
+          python3 linkus-site/scripts/check_deploy.py
+      - name: Commit website source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm linkus-initial-source.zip
+          git add README.md DEPLOYMENT.md .gitignore linkus-site
+          git diff --cached --check
+          git commit -m 'Import reviewed Linkus v0.16.1 website'
+          git push origin HEAD:main
