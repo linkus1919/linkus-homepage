@@ -67,7 +67,8 @@ def a(label, href, cls='button', external=False):
 def action(key, label):
     url = DATA['forms'].get(key)
     if url:
-        if not re.match(r'^https://(forms\.gle/|docs\.google\.com/forms/)', url):
+        approved_yb_link = key == 'yb' and url == 'https://vo.la/bvdAXR1'
+        if not approved_yb_link and not re.match(r'^https://(forms\.gle/|docs\.google\.com/forms/)', url):
             raise ValueError('Application URL must be an actual Google Form')
         return a(label, url, 'button primary', True)
     labels = {'yb': '운영진 지원 문의', 'ob': 'OB 등록 문의', 'mentor': '멘토 참여 문의', 'event': '행사 소식 확인하기'}
@@ -127,8 +128,16 @@ def card(item, collection):
 def cards(items, collection):
     return '<div class="cards">'+''.join(card(x,collection) for x in items)+'</div>'
 
-def story(item):
-    return f'''<article class="story-card" id="{e(item['slug'])}">{visual(item, compact=True)}<div class="story-body">{tags([item['cohort'],item['category']])}<h3>{e(item['title'])}</h3><p>{e(item['text'])}</p><div class="story-credit">19기 멤버 활동 인터뷰 · 2026<br><span>원문을 바탕으로 익명 요약</span></div></div></article>'''
+def story(item, compact=False):
+    image = visual(dict(item, keyword=item.get('keyword', item['title'])), compact=True) if item.get('image') else ''
+    text = item.get('summary', item['text']) if compact else item['text']
+    paragraphs = ''.join('<p>'+e(part.strip())+'</p>' for part in text.split('\n') if part.strip())
+    project = '<p class="story-project">'+e(item['project'])+'</p>' if item.get('project') else ''
+    link = a('후기 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else ''
+    credit = item.get('credit') or ' · '.join(x for x in [item.get('cohort'), item.get('year')] if x)
+    note = '<br><span>'+e(item['credit_note'])+'</span>' if item.get('credit_note') else ''
+    mode = ' story-card--text' if not image else ''
+    return f'''<article class="story-card{mode}" id="{e(item['slug'])}" data-story-card tabindex="-1">{image}<div class="story-body">{tags([item.get('cohort'),item.get('category'),item.get('role')])}{project}<h3>{e(item['title'])}</h3><div class="story-text">{paragraphs}</div>{link}<div class="story-credit">{e(credit)}{note}</div></div></article>'''
 
 def stats():
     items=DATA['metrics']
@@ -173,7 +182,7 @@ def build_home():
     projects=section('우리가 직접<br>만든 것들.','20기 AI:Shoot! 수상 프로젝트를 소개합니다.',cards(DATA['projects'][:3],'projects'),'',('프로젝트 더 보기','/projects/'))
     growth='<div class="growth-layout"><div class="growth-copy"><span class="eyebrow">HOW WE WORK</span><h2>궁금한 일을<br>해본 일로 만드는 과정.</h2><p>진로를 처음부터 정해올 필요는 없습니다. 알아보고, 만나보고, 직접 해보며 내 방향을 좁혀갑니다.</p></div><div class="growth-steps">'+''.join(f'<div class="growth-step"><span class="step-icon">{i}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i,t,d in [('1','궁금한 직무를 조사합니다','직무와 산업의 변화를 살피고, 현직자에게 묻고 싶은 질문을 만듭니다.'),('2','직접 만나 가설을 확인합니다','인터뷰와 실무 피드백을 통해, 내가 생각한 일과 실제 일의 차이를 알아갑니다.'),('3','AI로 해결책을 만들어봅니다','인터뷰에서 찾은 문제를 개인·팀 프로젝트로 풀어보고, 피드백을 받아 개선합니다.')])+'</div></div>'
     journey='<section class="section bluewash"><div class="shell">'+growth+'</div></section>'
-    stories=section('함께한 사람들에게<br>무엇이 남았을까요?','19기 멤버들이 활동을 돌아보며 남긴 이야기입니다.', '<div class="story-grid">'+''.join(story(x) for x in DATA['stories'][:3])+'</div>','',('활동후기 더 보기','/stories/'))
+    stories=section('함께한 사람들에게<br>무엇이 남았을까요?','프로젝트를 함께한 YB와 OB가 직접 들려주는 이야기', '<div class="story-grid">'+''.join(story(x, compact=True) for x in DATA['stories'][:3])+'</div>','',('활동 후기 보기','/stories/'))
     activities=section('강의실 밖에서도, 함께','기업을 찾아가고, 동문과 만나고, 팀으로 도전합니다',cards([next(x for x in DATA['programs'] if x['source_record']==i) for i in [4012,3881,4386]],'programs'),'soft',('기수별 프로그램 보기','/programs/'))
     join=section('지금 내 자리에서,<br>링커스와 함께.','처음 탐색하는 학생도, 현장의 경험을 나누고 싶은 사람도 만날 수 있습니다.',join_tiles(),'soft')
     page('/','링커스 — 우리가 연결되어 서로의 기회가 되는 곳','현직자 인터뷰, 직무·산업 연구, AI·실무 프로젝트와 동문·멘토 네트워크. 2016년부터 이어온 커리어 커뮤니티 링커스.',banner+hero+proof+strip+featured+projects+journey+moments()+activities+stories+sponsor_section(globals(),compact=True)+join)
@@ -264,8 +273,20 @@ def build_network():
     PAGES['/network/']['body'] += clean_copy(sponsor_section(globals()))
 
 def build_stories():
-    body=top('활동이 끝난 뒤에도, 내게 남은 것.','진로의 방향, 함께 일하는 경험, 다음 시도를 해볼 자신감. 먼저 활동한 멤버들의 이야기입니다.','Join Us')+'<div class="shell page-body"><h2>19기 활동후기</h2><p class="intro-note">2026년 공식 멤버 인터뷰를 바탕으로 내용을 요약했습니다. 개인을 식별할 수 있는 이름·학교·소속은 싣지 않았습니다.</p><div class="story-grid two">'+''.join(story(x) for x in DATA['stories'])+'</div><section class="archive-invite" id="career-stories"><div><span class="eyebrow">합격수기·커리어 이야기</span><h2>다음 사람에게 도움이 될 경험을 기다립니다.</h2><p>링커스 활동이 진로와 취업·창업 준비에 어떤 도움이 됐나요? 짧은 경험이라도 들려주세요. 공개할 내용과 범위를 함께 확인합니다.</p></div>'+a('내 경험 전하기 ↗',CHANNELS['kakao'],'button primary',True)+'</section></div>'
-    page('/stories/','합격수기·활동후기','19기 멤버들이 돌아본 진로 탐색, 팀 활동과 도전의 경험.',body)
+    groups = [
+        ('activity-stories', '활동 후기', '함께 활동하며 달라진 것', '진로를 알아가고, 함께 일하고, 새로운 일에 도전한 멤버들의 이야기', DATA['stories']),
+        ('career-stories', '합격 수기', '다음 기회로 이어진 경험', '취업을 준비하며 겪은 과정과 링커스에서 얻은 경험을 나눕니다', DATA.get('success_stories', [])),
+    ]
+    tabs = '<div class="stories-tabs" data-stories-tabs aria-label="후기 종류">'+''.join(
+        f'<a href="/stories/#{key}" id="tab-{key}" data-stories-tab="{key}">{label}</a>' for key,label,_,_,_ in groups
+    )+'</div>'
+    panels = []
+    for key,label,title,description,items in groups:
+        contents = '<div class="story-grid two">'+''.join(story(x) for x in items)+'</div>' if items else '<div class="stories-empty"><h3>새로운 합격 수기를 준비하고 있어요</h3><p>동문들이 보내준 이야기를 차례로 소개할게요</p></div>'
+        panels.append(f'<section id="{key}" data-stories-panel aria-labelledby="tab-{key}"><div class="stories-panel-heading"><h2>{title}</h2><p>{description}</p></div>{contents}<div class="stories-more"><button class="button" type="button" data-stories-more hidden>더보기</button></div></section>')
+    invite='<section class="archive-invite"><div><h2>다음 사람에게 내 경험을 나눠주세요</h2><p>활동하며 배운 점부터 취업을 준비한 과정까지, 짧은 이야기라도 좋아요</p></div>'+a('내 경험 전하기 ↗',CHANNELS['kakao'],'button primary',True)+'</section>'
+    body=top('활동 후기와 합격 수기','링커스에서 어떤 경험을 했고, 그 경험은 어디로 이어졌을까요? 함께한 사람들의 이야기입니다','Join Us')+'<div class="shell page-body" data-stories-component>'+tabs+''.join(panels)+invite+'</div>'
+    page('/stories/','활동 후기·합격 수기','링커스 멤버들의 활동 후기와 동문들의 합격 수기를 모아 읽어보세요',body)
 
 def build_events():
     body=top('2027 신년회','함께 활동했던 사람들과 다시 만나고, 새롭게 연결될 시간을 준비합니다.','Join Us')+'<div class="shell page-body"><section class="featured-event"><div><span class="pill">행사 준비 중</span><h2>오랜만의 안부,<br>새로운 만남.</h2><p>신년회 일정과 장소, 참가 방법은 준비가 끝나는 대로 안내합니다. 공식 채널에서 행사 소식을 확인해주세요.</p><div class="buttons">'+action('event','신년회 신청하기')+a('OB·멘토 참여 안내','/join/ob/','button white')+'</div></div><div class="event-art"><span>LINKUS · NEW YEAR</span><b>다시 만나,<br>이어갑니다.</b><span>2027</span></div></section></div>'
