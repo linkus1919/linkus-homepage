@@ -130,7 +130,7 @@ for route in ('network/index.html', 'join/ob/index.html'):
     if re.search(r'(?:LU|RV)-\d{5,}', html):
         errors.append([route, 'private_management_identifier'])
 yb_text = ' '.join(pages[DIST/'join/yb/index.html'].visible)
-for required in ('2026.12.27', '2027.01.12', '기획운영', '경영지원', '브랜드홍보', '대외협력', '01.23', '03.06'):
+for required in ('2026.12.28', '2027.01.12', '기획운영', '경영지원', '브랜드홍보', '대외협력', '01.23', '03.06'):
     if required not in yb_text:
         errors.append(['recruitment', 'missing_confirmed_fact', required])
 if '1월 말' in yb_text:
