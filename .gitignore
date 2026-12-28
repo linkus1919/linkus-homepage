@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!*.example
+node_modules/
+.pages-preview/
+site-output/
+*.bundle

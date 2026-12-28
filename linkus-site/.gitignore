@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Keep reviewed output and image sources tracked even if the legacy root ignores dist
+!dist/
+!dist/**

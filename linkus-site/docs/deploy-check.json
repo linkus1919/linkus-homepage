@@ -1,0 +1,20 @@
+{
+  "domain": "https://linkus.ai.kr",
+  "html_pages_including_404": 227,
+  "sitemap_urls": 226,
+  "files": 309,
+  "bytes": 15575803,
+  "checks": [
+    "local_links_and_anchors",
+    "css_and_html_assets",
+    "canonical_urls",
+    "sitemap",
+    "domain",
+    "artifact_file_types",
+    "private_reference_patterns"
+  ],
+  "errors": [],
+  "limits": [
+    "Does not test external-service logins, forms, DNS, TLS or a real GitHub Actions deployment"
+  ]
+}

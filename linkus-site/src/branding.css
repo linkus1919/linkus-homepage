@@ -1,0 +1,14 @@
+/* The supplied LinkUs wordmark, with an inverse treatment on dark surfaces. */
+.brand-logo{display:block;max-width:100%;height:auto;object-fit:contain}
+.brand img.brand-logo{width:154px;height:auto}
+.brand-logo--inverse{filter:brightness(0) invert(1)}
+.footer-brand{display:inline-block;max-width:100%;line-height:1}
+.footer-brand .brand-logo{width:180px}
+.hero-signature{display:block;flex:none;line-height:1}
+.hero-signature .brand-logo{width:170px}
+@media(max-width:1160px){.brand img.brand-logo{width:142px}}
+@media(max-width:760px){
+  .brand img.brand-logo{width:132px}
+  .hero-signature .brand-logo{width:144px}
+  .footer-brand .brand-logo{width:166px}
+}

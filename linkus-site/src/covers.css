@@ -1,0 +1,35 @@
+/* Topic cover atlases: one distinct cell per article, shared cached source. */
+.generated-cover{--cover-height:220px;height:var(--cover-height)}
+.cover-tile{position:absolute;left:50%;top:50%;width:max(100%,calc(var(--cover-height)*1.5));aspect-ratio:3/2;transform:translate(-50%,-50%);background-size:300% 300%;background-repeat:no-repeat}
+.article-body>.generated-cover{--cover-height:330px}
+.story-card{padding:0;border-top:1px solid var(--line);border-radius:16px;overflow:hidden}
+.story-card>.generated-cover{flex-shrink:0}
+.story-card>.generated-cover:after{display:none}
+.story-body{padding:30px;display:flex;flex-direction:column;flex:1}
+.story-body>p{font-size:17px;color:#465d6f;margin:22px 0 24px;line-height:1.85}
+@media(max-width:760px){
+ .generated-cover{--cover-height:230px}
+ .article-body>.generated-cover{--cover-height:270px}
+ .story-body{padding:26px}
+}
+
+/* Shared URLs: one embedded asset per sheet in the portable HTML. */
+.cover-sheet-01{background-image:url("/assets/topic-cover-01.webp")}
+.cover-sheet-02{background-image:url("/assets/topic-cover-02.webp")}
+.cover-sheet-03{background-image:url("/assets/topic-cover-03.webp")}
+.cover-sheet-04{background-image:url("/assets/topic-cover-04.webp")}
+.cover-sheet-05{background-image:url("/assets/topic-cover-05.webp")}
+.cover-sheet-06{background-image:url("/assets/topic-cover-06.webp")}
+.cover-sheet-07{background-image:url("/assets/topic-cover-07.webp")}
+.cover-sheet-08{background-image:url("/assets/topic-cover-08.webp")}
+.cover-sheet-09{background-image:url("/assets/topic-cover-09.webp")}
+.cover-sheet-10{background-image:url("/assets/topic-cover-10.webp")}
+.cover-sheet-11{background-image:url("/assets/topic-cover-11.webp")}
+.cover-sheet-12{background-image:url("/assets/topic-cover-12.webp")}
+.cover-sheet-13{background-image:url("/assets/topic-cover-13.webp")}
+.cover-sheet-14{background-image:url("/assets/topic-cover-14.webp")}
+.cover-sheet-15{background-image:url("/assets/topic-cover-15.webp")}
+.cover-sheet-16{background-image:url("/assets/topic-cover-16.webp")}
+.cover-sheet-17{background-image:url("/assets/topic-cover-17.webp")}
+.cover-sheet-18{background-image:url("/assets/topic-cover-18.webp")}
+.cover-sheet-19{background-image:url("/assets/topic-cover-19.webp")}

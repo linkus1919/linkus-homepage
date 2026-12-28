@@ -1,0 +1,87 @@
+{
+  "version": "0.15",
+  "checked_date": "2026-12-28",
+  "generated_html_files_including_404": 227,
+  "interviews": 67,
+  "research": 18,
+  "projects": 30,
+  "lectures": 30,
+  "programs": 62,
+  "program_cohort_coverage": {
+    "20기": 5,
+    "19기": 3,
+    "18기": 3,
+    "17기": 3,
+    "16기": 3,
+    "15기": 3,
+    "14기": 3,
+    "13기": 3,
+    "12기": 3,
+    "11기": 3,
+    "10기": 3,
+    "9기": 3,
+    "8기": 3,
+    "7기": 3,
+    "6기": 3,
+    "5기": 3,
+    "4기": 3,
+    "3기": 3,
+    "2기": 3,
+    "1기": 3
+  },
+  "research_record_types": {
+    "발표 주제 소개": 10,
+    "연구 보고서": 8
+  },
+  "cohort_coverage": {
+    "1기": 3,
+    "2기": 3,
+    "3기": 3,
+    "4기": 3,
+    "5기": 3,
+    "6기": 3,
+    "7기": 4,
+    "8기": 5,
+    "9기": 3,
+    "10기": 3,
+    "11기": 3,
+    "12기": 3,
+    "13기": 3,
+    "14기": 3,
+    "15기": 3,
+    "16기": 3,
+    "17기": 3,
+    "18기": 3,
+    "19기": 4,
+    "20기": 6
+  },
+  "metric_values": [
+    1232,
+    901,
+    659,
+    947
+  ],
+  "post_images": {
+    "total": 211,
+    "new_topic_images": 166,
+    "existing_images_preserved": 45,
+    "unique_new_covers": 166
+  },
+  "checks": [
+    "internal_routes_and_anchors",
+    "asset_files",
+    "unique_ids",
+    "approved_metrics",
+    "evidence_links",
+    "publication_holds",
+    "contact_information_pattern",
+    "javascript_syntax",
+    "standalone_embedded_assets"
+  ],
+  "errors": [],
+  "limits": [
+    "원문 링크는 카페 로그인·등급에 따라 열람 범위가 달라집니다",
+    "실제 구글폼 제출과 linkus.ai.kr 운영 사이트 교체는 실행하지 않았습니다",
+    "외부 사이트에 연결된 이후의 권한·응답은 해당 서비스에 따릅니다"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": "0.15",
+  "checked_date": "2026-12-28",
+  "scope": "Desktop homepage background styling",
+  "scene_records": [
+    3881,
+    5195,
+    3261
+  ],
+  "checks": {
+    "all_three_photos_loaded": true,
+    "all_three_scene_states_visually_checked": true,
+    "computed_photo_filter": "blur(3.2712px) saturate(0.82)",
+    "heading_container_filter": "none",
+    "horizontal_overflow": false,
+    "scene_selection_and_matching_caption": true
+  },
+  "limits": [
+    "실제 휴대전화 브라우저는 이번 수정에서 확인하지 않음",
+    "배경 표현을 위한 CSS 효과이며 원본 사진의 익명화가 아님"
+  ]
+}
