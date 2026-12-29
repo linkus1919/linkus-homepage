@@ -142,8 +142,9 @@ def story(item, compact=False):
         identity = 'OB'+(' · '+cohort if cohort else '')
         current = ' · '.join(x for x in [item['company'], item.get('role')] if x)
         previous = item.get('previous_career', [])
-        career_history = ''.join('<p class="story-previous"><span class="story-tense">전</span><span>'+e(career)+'</span></p>' for career in previous)
-        profile = '<div class="story-career-profile"><p class="story-identity">'+e(identity)+'</p><p class="story-current"><span class="story-tense">현</span><span>'+e(current)+'</span></p>'+career_history+'</div>'
+        previous_companies = list(dict.fromkeys(career.split(' · ', 1)[0] for career in previous))
+        career_history = '<span class="story-previous">(전 '+e(' · '.join(previous_companies))+')</span>' if previous_companies else ''
+        profile = '<div class="story-career-profile"><p class="story-identity">'+e(identity)+'</p><p class="story-current"><span>'+e(current)+'</span>'+career_history+'</p></div>'
         keywords = '<ul class="story-keywords" aria-label="수기 키워드">'+''.join('<li>'+e(word)+'</li>' for word in item.get('keywords', []))+'</ul>' if item.get('keywords') else ''
         excerpt = '<p class="story-excerpt">'+e(item.get('summary', item['text'].split('\n')[0]))+'</p>'
         note = '<div class="story-credit"><span>'+e(item.get('credit_note','이름 비공개'))+'</span></div>'
