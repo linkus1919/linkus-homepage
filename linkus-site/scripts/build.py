@@ -199,7 +199,7 @@ def page(path,title,desc,body):
 def build_home():
     event=DATA['newyear_event']
     schedule=f'<time datetime="{e(event["starts_at"])}">{e(event["date_label"].removeprefix("2027년 "))} {e(event["time_label"])}</time>'
-    banner=f'<aside class="event-banner"><div class="shell"><strong>2027 신년회 · {schedule}</strong>'+newyear_invitation('')+'</div></aside>'
+    banner=f'<aside class="event-banner"><div class="shell"><strong>2027 신년회 · {schedule}</strong>'+a('행사 안내 →','/events/newyear/','')+'</div></aside>'
     hero=home_hero(globals())
     shortcuts=[('현직자 인터뷰','/interviews/'),('직무·산업 연구','/research/'),('AI·실무 프로젝트','/projects/'),('동문·멘토 네트워크','/network/')]
     strip='<nav class="value-strip" aria-label="활동과 네트워크 바로가기"><div class="shell">'+''.join(a(label,href,'value-link') for label,href in shortcuts)+'</div></nav>'
