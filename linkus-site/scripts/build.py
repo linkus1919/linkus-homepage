@@ -141,13 +141,13 @@ def story(item, compact=False):
         cohort = item.get('cohort', '')
         identity = 'OB'+(' · '+cohort if cohort else '')
         current = ' · '.join(x for x in [item['company'], item.get('role')] if x)
-        profile = '<div class="story-career-profile"><p class="story-identity">'+e(identity)+'</p><p class="story-current">'+e(current)+'</p></div>'
         previous = item.get('previous_career', [])
-        career_history = '<p class="story-previous"><span>이전 경력</span>'+e(' / '.join(previous))+'</p>' if previous else ''
+        career_history = ''.join('<p class="story-previous"><span class="story-tense">전</span><span>'+e(career)+'</span></p>' for career in previous)
+        profile = '<div class="story-career-profile"><p class="story-identity">'+e(identity)+'</p><p class="story-current"><span class="story-tense">현</span><span>'+e(current)+'</span></p>'+career_history+'</div>'
         keywords = '<ul class="story-keywords" aria-label="수기 키워드">'+''.join('<li>'+e(word)+'</li>' for word in item.get('keywords', []))+'</ul>' if item.get('keywords') else ''
         excerpt = '<p class="story-excerpt">'+e(item.get('summary', item['text'].split('\n')[0]))+'</p>'
         note = '<div class="story-credit"><span>'+e(item.get('credit_note','이름 비공개'))+'</span></div>'
-        reading = a('전문 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else '<details class="story-full"><summary><span class="story-toggle-open">전문 읽기</span><span class="story-toggle-close">접기</span><span class="story-toggle-icon" aria-hidden="true">+</span></summary><div class="story-text">'+career_history+paragraphs+'</div>'+note+'</details>'
+        reading = a('전문 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else '<details class="story-full"><summary><span class="story-toggle-open">전문 읽기</span><span class="story-toggle-close">접기</span><span class="story-toggle-icon" aria-hidden="true">+</span></summary><div class="story-text">'+paragraphs+'</div>'+note+'</details>'
         return f'<article class="story-card story-card--text story-card--career" id="{e(item["slug"])}" data-story-card tabindex="-1"><div class="story-body">{profile}<h3>{e(item["title"])}</h3>{keywords}{excerpt}{reading}</div></article>'
     project = '<p class="story-project">'+e(item['project'])+'</p>' if item.get('project') else ''
     link = a('후기 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else ''
