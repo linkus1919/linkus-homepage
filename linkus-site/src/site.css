@@ -69,8 +69,11 @@ body{font-size:16px}
 /* Career cards: the story leads, profile information stays secondary. */
 .story-card.story-card--career{border:1px solid #dce4e9;border-radius:16px;align-self:start}
 .story-card--career .story-body{padding:30px}
+.story-career-profile{min-height:80px}
 .story-career-profile .story-identity{margin:0 0 5px;color:#63798a;font-size:13px;font-weight:650;line-height:1.7;letter-spacing:.01em}
-.story-career-profile .story-current{margin:0;color:#627381;font-size:14px;font-weight:400;line-height:1.7}
+.story-career-profile .story-current{display:flex;gap:9px;margin:0;color:#344b5e;font-size:15px;font-weight:600;line-height:1.7}
+.story-career-profile .story-previous{display:flex;gap:9px;margin:3px 0 0;color:#63798a;font-size:14px;font-weight:400;line-height:1.7}
+.story-tense{flex-shrink:0;font-weight:600}
 .story-card.story-card--career h3{margin:22px 0 15px;font-size:24px;font-weight:750;line-height:1.45;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
 .story-keywords{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
 .story-keywords li{background:#f1f5f8;border-radius:5px;padding:5px 9px;color:#526b7e;font-size:12px;line-height:1.5;font-weight:500}
@@ -86,10 +89,8 @@ body{font-size:16px}
 .story-full>summary:focus-visible{outline:3px solid #86c7ff;outline-offset:4px;border-radius:3px}
 .story-full .story-text{padding-top:4px}
 .story-full .story-text p{font-size:16px;line-height:1.85}
-.story-full .story-text .story-previous{margin:10px 0 22px;font-size:13px;color:#63798a;line-height:1.7}
-.story-previous>span{margin-right:8px;font-weight:600}
 .story-card--career .story-credit{font-size:12px;line-height:1.7;margin-top:24px;padding-top:16px}
-@media(max-width:760px){.story-card--career .story-body{padding:24px}.story-card.story-card--career h3{font-size:22px;margin-top:20px}.story-career-profile .story-current{font-size:13px}.story-keywords li{font-size:12px;padding:4px 8px}}
+@media(max-width:760px){.story-card--career .story-body{padding:24px}.story-career-profile{min-height:0}.story-card.story-card--career h3{font-size:22px;margin-top:20px}.story-career-profile .story-current{font-size:15px}.story-keywords li{font-size:12px;padding:4px 8px}}
 @media(prefers-reduced-motion:reduce){.story-full .story-toggle-icon{transition:none}}
 
 .stories-tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);margin-bottom:38px}
