@@ -293,8 +293,8 @@ def build_network():
 
 def build_stories():
     groups = [
-        ('activity-stories', '활동 후기', '함께 활동하며 달라진 것', '진로를 알아가고, 함께 일하고, 새로운 일에 도전한 멤버들의 이야기', DATA['stories']),
         ('career-stories', '합격 수기', '다음 기회로 이어진 경험', '취업을 준비하며 겪은 과정과 링커스에서 얻은 경험을 나눕니다', DATA.get('success_stories', [])),
+        ('activity-stories', '활동 후기', '함께 활동하며 달라진 것', '진로를 알아가고, 함께 일하고, 새로운 일에 도전한 멤버들의 이야기', DATA['stories']),
     ]
     tabs = '<div class="stories-tabs" data-stories-tabs aria-label="후기 종류">'+''.join(
         f'<a href="/stories/#{key}" id="tab-{key}" data-stories-tab="{key}">{label}</a>' for key,label,_,_,_ in groups
