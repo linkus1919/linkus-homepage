@@ -225,6 +225,24 @@
     }
   }
 
+  const channelFab=one('[data-channel-fab]');
+  function closeChannels(restoreFocus=false){
+    if(!channelFab?.open)return;
+    channelFab.open=false;
+    if(restoreFocus)one('summary',channelFab)?.focus();
+  }
+  channelFab?.addEventListener('toggle',()=>{
+    const summary=one('summary',channelFab);
+    summary.setAttribute('aria-expanded',String(channelFab.open));
+    summary.setAttribute('aria-label',channelFab.open?'공식 채널 닫기':'공식 채널 열기');
+  });
+  document.addEventListener('click',event=>{
+    if(channelFab&&!channelFab.contains(event.target))closeChannels();
+  });
+  document.addEventListener('focusin',event=>{
+    if(channelFab&&!channelFab.contains(event.target))closeChannels();
+  });
+
   document.addEventListener('click',event=>{
     const storiesTab=event.target.closest('[data-stories-tab]');
     if(storiesTab){
@@ -314,7 +332,7 @@
     const next=event.key==='Home'?0:event.key==='End'?last:(i+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
     event.preventDefault();selectNetworkTab(tabs[next],true);
   });
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeNavigation();one('#mobile-menu')?.focus();}});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(channelFab?.open){event.preventDefault();closeChannels(true);return;}const navigationOpen=one('#nav')?.classList.contains('mobile-open')||one('.nav-group[open]');closeNavigation();if(navigationOpen)one('#mobile-menu')?.focus();}});
   all('.nav-group').forEach(group=>group.addEventListener('toggle',()=>{
     if(group.open)all('.nav-group').filter(other=>other!==group).forEach(other=>other.open=false);
   }));

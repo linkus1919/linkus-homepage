@@ -9,6 +9,7 @@ import re
 import shutil
 from sponsors import sponsor_section, DATA as SPONSORS
 from home_hero import home_hero
+from channels import floating_channels, source_links, related_media
 from branding import logo, write_brand_assets, WORDMARK, MARK, SHARE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -177,7 +178,7 @@ def stats():
 
 def moments():
     rows=[]
-    for platform,label in [('instagram','사진으로 돌아보는 19기'),('youtube','영상으로 만나는 20기')]:
+    for platform,label in [('instagram','사진과 카드뉴스로 만나는 활동'),('youtube','영상으로 함께하는 링커스')]:
         items=[x for x in DATA['moments'] if x['platform']==platform]
         cards_html=''
         for item in items:
@@ -191,7 +192,9 @@ def moments():
     return section('경험이 쌓이는 현장.','함께한 시간을 사진과 영상으로 만나보세요.',''.join(rows)+follow,'moments-section')
 
 def archive_cta():
-    return f'<div class="archive-invite"><div><h2>더 깊은 기록은 링커스 카페에.</h2><p>팀별 보고서와 발표자료를 차곡차곡 모았습니다. 일부 자료는 카페 가입·등급에 따라 열람할 수 있습니다.</p></div><div class="buttons">{a("카페 둘러보기 ↗",CHANNELS["cafe"],"button",True)}{a("함께 활동하려면","/join/","button primary")}</div></div>'
+    links=[('cafe','카페 원문·자료 ↗'),('instagram','활동 사진 ↗'),('youtube','활동 영상 ↗')]
+    buttons=''.join(a(label,CHANNELS[key],'button',True) for key,label in links)
+    return '<div class="archive-invite"><div><h2>글로 읽고, 사진과 영상으로 만나보세요</h2><p>보고서와 발표자료는 카페에서 이어볼 수 있어요. 활동 사진은 인스타그램에서, 영상과 멤버들의 이야기는 유튜브에서 만나보세요</p></div><div class="channel-invite-links">'+buttons+a('함께 활동하려면','/join/','button primary')+'</div></div>'
 
 def page(path,title,desc,body):
     PAGES[path]={'title':copy_text(title),'desc':copy_text(desc),'body':clean_copy(body)}
@@ -277,11 +280,10 @@ def build_collections():
         page(f'/{key}/',name,desc,body)
         for item in items:
             path=f'/{key}/{item["slug"]}/'
-            article=''.join(f'<section><h2>{e(t)}</h2><p>{e(p)}</p></section>' for t,p in item['sections'])
+            article=''.join('<section><h2>'+e(t)+'</h2>'+''.join('<p>'+e(paragraph)+'</p>' for paragraph in p.split('\n\n') if paragraph.strip())+'</section>' for t,p in item['sections'])
             if item.get('takeaway'):article+='<aside class="takeaway"><span>이 활동에서 남은 질문</span><p>'+e(item['takeaway'])+'</p></aside>'
             article+='<p class="source-note">활동 기록 요약 · '+e(item['note'])+'</p>'
-            if item.get('sources'):
-                article+='<section class="article-sources"><h2>원문과 활동 기록</h2><p>카페의 가입·등급에 따라 열람할 수 있습니다</p><div class="buttons">'+''.join(a(x['label']+' ↗',x['url'],'button',True) for x in item['sources'])+'</div></section>'
+            article+=source_links(item,a)+related_media(item,a)
             if item.get('related'):article+='<div class="buttons">'+a('함께 이어진 이야기',item['related'],'button')+'</div>'
             meta=[('활동',item['cohort']),('시기',item.get('date') or item['year']+'년'),('분야',item['category'])]
             if item.get('selection'):meta.append(('선정',item['selection']))
@@ -351,7 +353,7 @@ def build_support():
     page('/privacy/','개인정보 안내','링커스 홈페이지의 공개 자료와 신청·문의 접수처 안내.',top('개인정보 안내','공개 자료와 신청·문의 시 확인할 내용을 안내합니다.','Contact Us')+'<div class="shell page-body">'+privacy+'</div>')
 
 def html_page(path,data):
-    return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(data['title'])} | LINKUS</title><meta name="description" content="{e(data['desc'])}"><meta name="theme-color" content="#002555"><meta property="og:type" content="website"><meta property="og:site_name" content="LINKUS"><meta property="og:title" content="{e(data['title'])}"><meta property="og:description" content="{e(data['desc'])}"><meta property="og:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="LinkUs 링커스 로고"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:url" content="https://linkus.ai.kr{path}"><link rel="canonical" href="https://linkus.ai.kr{path}"><link rel="icon" href="{MARK}" type="image/svg+xml"><link rel="apple-touch-icon" href="{SHARE}"><link rel="stylesheet" href="/app.css?v={ASSET_VERSION}"><script src="/app.js?v={ASSET_VERSION}" defer></script></head><body>{header()}<main id="content" tabindex="-1">{data['body']}</main>{footer()}</body></html>'''
+    return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(data['title'])} | LINKUS</title><meta name="description" content="{e(data['desc'])}"><meta name="theme-color" content="#002555"><meta property="og:type" content="website"><meta property="og:site_name" content="LINKUS"><meta property="og:title" content="{e(data['title'])}"><meta property="og:description" content="{e(data['desc'])}"><meta property="og:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="LinkUs 링커스 로고"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:url" content="https://linkus.ai.kr{path}"><link rel="canonical" href="https://linkus.ai.kr{path}"><link rel="icon" href="{MARK}" type="image/svg+xml"><link rel="apple-touch-icon" href="{SHARE}"><link rel="stylesheet" href="/app.css?v={ASSET_VERSION}"><script src="/app.js?v={ASSET_VERSION}" defer></script></head><body>{header()}<main id="content" tabindex="-1">{data['body']}</main>{footer()}{floating_channels(CHANNELS)}</body></html>'''
 
 def standalone():
     # The downloadable file must remain readable when a file viewer blocks scripts.
@@ -432,7 +434,7 @@ document.documentElement.classList.add('has-script');
 def main(generate_standalone=True):
     write_brand_assets()
     build_home();build_about();build_collections();build_participation();build_network();build_stories();build_events();build_support()
-    css='\n'.join((ROOT/'src'/name).read_text() for name in ('base.css','site.css','participation.css','covers.css','network.css','sponsors.css','home.css','branding.css'))
+    css='\n'.join((ROOT/'src'/name).read_text() for name in ('base.css','site.css','participation.css','covers.css','network.css','sponsors.css','home.css','branding.css','channels.css'))
     css=css.replace("url('assets/", "url('/assets/")
     (DIST/'app.css').write_text(css)
     shutil.copyfile(ROOT/'src/site.js',DIST/'app.js')
