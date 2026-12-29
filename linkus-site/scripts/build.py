@@ -139,17 +139,16 @@ def story(item, compact=False):
     paragraphs = ''.join('<p>'+e(part.strip())+'</p>' for part in text.split('\n') if part.strip())
     if item.get('company'):
         cohort = item.get('cohort', '')
-        identity = ' · '.join(x for x in ['익명 동문', cohort+' 활동' if cohort else '', item.get('activity_period')] if x)
-        profile = '<div class="story-career-profile"><p class="story-identity">'+e(identity)+'</p><div class="story-current"><strong>'+e(item['company'])+'</strong><span>'+e(item.get('role',''))+'</span></div>'
+        identity = 'OB'+(' · '+cohort if cohort else '')
+        current = ' · '.join(x for x in [item['company'], item.get('role')] if x)
+        profile = '<div class="story-career-profile"><p class="story-identity">'+e(identity)+'</p><p class="story-current">'+e(current)+'</p></div>'
         previous = item.get('previous_career', [])
-        if previous:
-            profile += '<p class="story-previous"><span>이전 경력</span>'+e(' / '.join(previous))+'</p>'
-        profile += '</div>'
-        result = '<div class="story-result"><span>수기 속 경험</span><strong>'+e(item['outcome'])+'</strong></div>' if item.get('outcome') else ''
+        career_history = '<p class="story-previous"><span>이전 경력</span>'+e(' / '.join(previous))+'</p>' if previous else ''
+        keywords = '<ul class="story-keywords" aria-label="수기 키워드">'+''.join('<li>'+e(word)+'</li>' for word in item.get('keywords', []))+'</ul>' if item.get('keywords') else ''
         excerpt = '<p class="story-excerpt">'+e(item.get('summary', item['text'].split('\n')[0]))+'</p>'
-        reading = a('수기 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else '<details class="story-full"><summary>수기 전문 읽기 <span aria-hidden="true">+</span></summary><div class="story-text">'+paragraphs+'</div></details>'
         note = '<div class="story-credit"><span>'+e(item.get('credit_note','이름 비공개'))+'</span></div>'
-        return f'<article class="story-card story-card--text story-card--career" id="{e(item["slug"])}" data-story-card tabindex="-1"><div class="story-body">{profile}<h3>{e(item["title"])}</h3>{result}{excerpt}{reading}{note}</div></article>'
+        reading = a('전문 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else '<details class="story-full"><summary><span class="story-toggle-open">전문 읽기</span><span class="story-toggle-close">접기</span><span class="story-toggle-icon" aria-hidden="true">+</span></summary><div class="story-text">'+career_history+paragraphs+'</div>'+note+'</details>'
+        return f'<article class="story-card story-card--text story-card--career" id="{e(item["slug"])}" data-story-card tabindex="-1"><div class="story-body">{profile}<h3>{e(item["title"])}</h3>{keywords}{excerpt}{reading}</div></article>'
     project = '<p class="story-project">'+e(item['project'])+'</p>' if item.get('project') else ''
     link = a('후기 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else ''
     credit = item.get('credit') or ' · '.join(x for x in [item.get('cohort'), item.get('year')] if x)
