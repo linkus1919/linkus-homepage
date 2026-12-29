@@ -139,7 +139,7 @@ def story(item, compact=False):
     paragraphs = ''.join('<p>'+e(part.strip())+'</p>' for part in text.split('\n') if part.strip())
     if item.get('company'):
         cohort = item.get('cohort', '')
-        identity = 'OB'+(' · '+cohort if cohort else '')
+        identity = (cohort+' ' if cohort else '')+'OB'
         current = ' · '.join(x for x in [item['company'], item.get('role')] if x)
         previous = item.get('previous_career', [])
         previous_companies = list(dict.fromkeys(career.split(' · ', 1)[0] for career in previous))
