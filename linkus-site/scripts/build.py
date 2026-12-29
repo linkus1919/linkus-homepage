@@ -79,6 +79,12 @@ def action(key, label):
     labels = {'yb': '운영진 지원 문의', 'ob': 'OB 등록 문의', 'mentor': '멘토 참여 문의', 'event': '행사 소식 확인하기'}
     return a(labels[key], CHANNELS['kakao'], 'button primary', True)
 
+def newyear_invitation(cls='button primary'):
+    event=DATA['newyear_event']
+    if event.get('invitation_enabled', False):
+        return a('초대장 보기 ↗',event['invitation_url'],cls,True)
+    return f'<button type="button" class="{e(cls)} event-invitation-pending" disabled>초대장 준비 중</button>'
+
 MENU = [
     ('소개', 'About Us', [('링커스 소개','/about/'),('걸어온 길','/history/')]),
     ('활동·콘텐츠', 'Link Us', [('현직자 인터뷰','/interviews/'),('연구·인사이트','/research/'),('AI·실무 프로젝트','/projects/'),('전문가 강연','/lectures/'),('기타 프로그램','/programs/')]),
@@ -191,9 +197,12 @@ def page(path,title,desc,body):
     PAGES[path]={'title':copy_text(title),'desc':copy_text(desc),'body':clean_copy(body)}
 
 def build_home():
-    banner='<aside class="event-banner"><div class="shell"><strong>2027 신년회 · 다시 만날 시간을 준비하고 있어요.</strong>'+a('행사 안내','/events/newyear/','')+'</div></aside>'
+    event=DATA['newyear_event']
+    schedule=f'<time datetime="{e(event["starts_at"])}">{e(event["date_label"].removeprefix("2027년 "))} {e(event["time_label"])}</time>'
+    banner=f'<aside class="event-banner"><div class="shell"><strong>2027 신년회 · {schedule}</strong>'+newyear_invitation('')+'</div></aside>'
     hero=home_hero(globals())
-    strip='<div class="value-strip"><div class="shell"><span>현직자 인터뷰</span><span>직무·산업 연구</span><span>AI·실무 프로젝트</span><span>동문·멘토 네트워크</span></div></div>'
+    shortcuts=[('현직자 인터뷰','/interviews/'),('직무·산업 연구','/research/'),('AI·실무 프로젝트','/projects/'),('동문·멘토 네트워크','/network/')]
+    strip='<nav class="value-strip" aria-label="활동과 네트워크 바로가기"><div class="shell">'+''.join(a(label,href,'value-link') for label,href in shortcuts)+'</div></nav>'
     proof=section('우리가 쌓아온 연결의 기록','2016년부터 20기까지, 궁금한 일을 함께 알아가고 경험을 나눠왔습니다',stats(),'proof-section')
     featured_slugs=['public-service','cohort-20-5147','cohort-19-5012']
     featured_items=[next(x for x in DATA['interviews'] if x['slug']==s) for s in featured_slugs]
@@ -308,9 +317,13 @@ def build_stories():
     page('/stories/','활동 후기·합격 수기','링커스 멤버들의 활동 후기와 동문들의 합격 수기를 모아 읽어보세요',body)
 
 def build_events():
-    body=top('2027 신년회','함께 활동했던 사람들과 다시 만나고, 새롭게 연결될 시간을 준비합니다.','Join Us')+'<div class="shell page-body"><section class="featured-event"><div><span class="pill">행사 준비 중</span><h2>오랜만의 안부,<br>새로운 만남.</h2><p>신년회 일정과 장소, 참가 방법은 준비가 끝나는 대로 안내합니다. 공식 채널에서 행사 소식을 확인해주세요.</p><div class="buttons">'+action('event','신년회 신청하기')+a('OB·멘토 참여 안내','/join/ob/','button white')+'</div></div><div class="event-art"><span>LINKUS · NEW YEAR</span><b>다시 만나,<br>이어갑니다.</b><span>2027</span></div></section></div>'
-    page('/events/newyear/','2027 신년회','링커스 2027 신년회 준비 소식과 공식 안내 채널.',body)
-    page('/events/','모임·행사','링커스의 모임과 행사 안내.',top('활동 밖에서도, 관계는 이어집니다.','함께했던 사람을 다시 만나고, 새로운 경험을 나누는 자리입니다.','Join Us')+'<div class="shell page-body"><div class="join-tile"><span class="eyebrow">2027 신년회 · 준비 중</span><h2>오랜만의 안부, 새로운 만남.</h2><p>일정과 참가 방법은 행사 준비가 끝나는 대로 안내합니다.</p>'+a('행사 안내 보기','/events/newyear/','button primary')+'</div></div>')
+    event=DATA['newyear_event']
+    schedule=f'<time datetime="{e(event["starts_at"])}">{e(event["date_label"])} · {e(event["time_label"])}</time>'
+    invitation=newyear_invitation()
+    details='자세한 모임 안내는 초대장에서 확인해주세요' if event.get('invitation_enabled',False) else '초대장과 자세한 참가 안내는 준비가 끝나는 대로 공개합니다'
+    body=top('2027 신년회','함께했던 사람들과 안부를 나누고, 새로운 인연을 만나는 자리','Join Us')+'<div class="shell page-body"><section class="featured-event"><div><span class="pill">2027 LINKUS NEW YEAR</span><h2>오랜만의 안부,<br>새로운 만남</h2><p class="event-schedule">'+schedule+'</p><p>링커스의 새해 첫 만남을 준비하고 있어요<br>'+details+'</p><div class="buttons">'+invitation+a('OB·멘토 참여 안내','/join/ob/','button white')+'</div></div><div class="event-art"><span>LINKUS · NEW YEAR</span><b>다시 만나,<br>이어갑니다</b><span>2027</span></div></section></div>'
+    page('/events/newyear/','2027 신년회',f'링커스 2027 신년회 · {event["date_label"]} {event["time_label"]} · 초대장과 모임 안내',body)
+    page('/events/','모임·행사','링커스의 모임과 행사 안내',top('활동 밖에서도, 관계는 이어집니다','함께했던 사람을 다시 만나고, 새로운 경험을 나누는 자리입니다','Join Us')+'<div class="shell page-body"><div class="join-tile"><span class="eyebrow">2027 신년회</span><h2>오랜만의 안부, 새로운 만남</h2><p>'+schedule+'</p><p>'+details+'</p><div class="buttons">'+invitation+a('행사 안내 보기','/events/newyear/','button')+'</div></div></div>')
 
 FAQ=[
  ('링커스는 어떤 활동을 하나요?','현직자 인터뷰, 직무·산업 연구, AI·실무 프로젝트, 전문가 강연과 교류 활동을 합니다. 기수별 세부 프로그램은 해당 모집 공고에서 안내합니다.'),
