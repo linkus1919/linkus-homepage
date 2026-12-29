@@ -135,8 +135,8 @@ def cards(items, collection):
 
 def story(item, compact=False):
     image = visual(dict(item, keyword=item.get('keyword', item['title'])), compact=True) if item.get('image') else ''
-    text = item.get('summary', item['text']) if compact else item['text']
-    paragraphs = ''.join('<p>'+e(part.strip())+'</p>' for part in text.split('\n') if part.strip())
+    paragraphs = ''.join('<p>'+e(part.strip())+'</p>' for part in item['text'].split('\n') if part.strip())
+    career_history = ''
     if item.get('company'):
         cohort = item.get('cohort', '')
         identity = (cohort+' ' if cohort else '')+'OB'
@@ -144,18 +144,19 @@ def story(item, compact=False):
         previous = item.get('previous_career', [])
         previous_companies = list(dict.fromkeys(career.split(' · ', 1)[0] for career in previous))
         career_history = '<span class="story-previous">(전 '+e(' · '.join(previous_companies))+')</span>' if previous_companies else ''
-        profile = '<div class="story-career-profile"><p class="story-identity">'+e(identity)+'</p><p class="story-current"><span>'+e(current)+'</span>'+career_history+'</p></div>'
-        keywords = '<ul class="story-keywords" aria-label="수기 키워드">'+''.join('<li>'+e(word)+'</li>' for word in item.get('keywords', []))+'</ul>' if item.get('keywords') else ''
-        excerpt = '<p class="story-excerpt">'+e(item.get('summary', item['text'].split('\n')[0]))+'</p>'
-        note = '<div class="story-credit"><span>'+e(item.get('credit_note','이름 비공개'))+'</span></div>'
-        reading = a('전문 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else '<details class="story-full"><summary><span class="story-toggle-open">전문 읽기</span><span class="story-toggle-close">접기</span><span class="story-toggle-icon" aria-hidden="true">+</span></summary><div class="story-text">'+paragraphs+'</div>'+note+'</details>'
-        return f'<article class="story-card story-card--text story-card--career" id="{e(item["slug"])}" data-story-card tabindex="-1"><div class="story-body">{profile}<h3>{e(item["title"])}</h3>{keywords}{excerpt}{reading}</div></article>'
-    project = '<p class="story-project">'+e(item['project'])+'</p>' if item.get('project') else ''
-    link = a('후기 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else ''
-    credit = item.get('credit') or ' · '.join(x for x in [item.get('cohort'), item.get('year')] if x)
-    note = '<br><span>'+e(item['credit_note'])+'</span>' if item.get('credit_note') else ''
-    mode = ' story-card--text' if not image else ''
-    return f'''<article class="story-card{mode}" id="{e(item['slug'])}" data-story-card tabindex="-1">{image}<div class="story-body">{tags([item.get('cohort'),item.get('category'),item.get('role')])}{project}<h3>{e(item['title'])}</h3><div class="story-text">{paragraphs}</div>{link}<div class="story-credit">{e(credit)}{note}</div></div></article>'''
+        kind = 'career'
+    else:
+        identity = item.get('profile_label', item.get('cohort', '활동 참여자'))
+        current = item.get('project') or item.get('category', '활동 후기')
+        kind = 'activity'
+    profile = '<div class="story-profile"><p class="story-identity">'+e(identity)+'</p><p class="story-current"><span>'+e(current)+'</span>'+career_history+'</p></div>'
+    keywords = '<ul class="story-keywords" aria-label="경험 키워드">'+''.join('<li>'+e(word)+'</li>' for word in item.get('keywords', []))+'</ul>' if item.get('keywords') else ''
+    excerpt = '<p class="story-excerpt">'+e(item.get('summary', item['text'].split('\n')[0]))+'</p>'
+    note = '<div class="story-credit"><span>'+e(item.get('credit_note','이름 비공개'))+'</span></div>'
+    media = '<div class="story-detail-media">'+image+'</div>' if image else ''
+    reading = a('전문 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else '<details class="story-full"><summary><span class="story-toggle-open">전문 읽기</span><span class="story-toggle-close">접기</span><span class="story-toggle-icon" aria-hidden="true">+</span></summary><div class="story-text">'+paragraphs+'</div>'+media+note+'</details>'
+    mode = ' story-card--compact' if compact else ''
+    return f'<article class="story-card story-card--text story-card--editorial story-card--{kind}{mode}" id="{e(item["slug"])}" data-story-card tabindex="-1"><div class="story-body">{profile}<h3>{e(item["title"])}</h3>{keywords}{excerpt}{reading}</div></article>'
 
 def stats():
     items=DATA['metrics']

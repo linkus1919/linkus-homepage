@@ -179,6 +179,7 @@
       const index=all('[data-story-card]',panel).indexOf(target);
       panel.dataset.limit=String(Math.max(Number(panel.dataset.limit||8),Math.ceil((index+1)/8)*8));
       showStories(panel);
+      one('.story-full',target)?.setAttribute('open','');
     }
     selectStoriesTab(tabs.find(tab=>tab.dataset.storiesTab===panel?.id)||tabs[0]);
   }
