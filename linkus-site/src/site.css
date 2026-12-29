@@ -66,6 +66,28 @@ body{font-size:16px}
 .story-body .story-project{font-size:14px;font-weight:600;color:#627889;margin:18px 0 0;line-height:1.6}
 .story-project+h3{margin-top:12px}
 .story-read{align-self:flex-start;margin:0 0 24px}
+.story-card--career .story-career-profile{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.story-career-profile .story-identity{margin:0 0 13px;color:#607789;font-size:14px;font-weight:600;line-height:1.7}
+.story-current{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:4px}
+.story-current strong{font-size:26px;line-height:1.35;color:var(--ink)}
+.story-current>span{font-size:17px;color:#3e5b70;font-weight:600}
+.story-career-profile .story-previous{margin:12px 0 0;font-size:14px;color:#607789;line-height:1.7}
+.story-previous>span{display:inline-block;margin-right:10px;color:#728494}
+.story-card--career h3{margin:24px 0 18px;font-size:25px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.story-result{background:#f0f7fc;border-left:3px solid #459ce0;padding:14px 17px;border-radius:0 8px 8px 0}
+.story-result>span{display:block;margin-bottom:5px;color:#5c7284;font-size:13px}
+.story-result>strong{display:block;font-size:16px;line-height:1.6;color:#245777;font-weight:650}
+.story-body .story-excerpt{margin:20px 0;font-size:17px;line-height:1.85;color:#465d6f}
+.story-full{margin:0 0 24px}
+.story-full>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;color:var(--blue);font-weight:700;font-size:15px;gap:12px}
+.story-full>summary::-webkit-details-marker{display:none}
+.story-full>summary span{font-size:23px;font-weight:400;transition:transform .15s}
+.story-full[open]>summary span{transform:rotate(45deg)}
+.story-full>summary:focus-visible{outline:3px solid #86c7ff;outline-offset:4px;border-radius:3px}
+.story-full .story-text{padding-top:4px}
+.story-card--career .story-credit{font-size:13px;line-height:1.7}
+@media(max-width:760px){.story-current{align-items:flex-start;flex-direction:column}.story-current strong{font-size:24px}.story-card--career h3{font-size:23px}.story-card--career .story-body{padding:24px}.story-career-profile .story-identity{font-size:13px}}
+
 .stories-tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);margin-bottom:38px}
 .stories-tabs a{display:inline-flex;align-items:center;min-height:58px;border-bottom:3px solid transparent;font-size:21px;font-weight:700;color:var(--muted);padding:10px 4px 17px}
 .stories-tabs a[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue)}
