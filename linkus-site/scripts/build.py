@@ -3,6 +3,7 @@ from html import escape
 from html.parser import HTMLParser
 import base64
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -13,6 +14,10 @@ from branding import logo, write_brand_assets, WORDMARK, MARK, SHARE
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
 DATA = json.loads((ROOT / 'src/content.json').read_text())
+ASSET_VERSION = hashlib.sha256(
+    b''.join(p.read_bytes() for p in sorted((ROOT / 'src').glob('*.css')))
+    + (ROOT / 'src/site.js').read_bytes()
+).hexdigest()[:12]
 CHANNELS = DATA['channels']
 PAGES = {}
 
@@ -331,7 +336,7 @@ def build_support():
     page('/privacy/','개인정보 안내','링커스 홈페이지의 공개 자료와 신청·문의 접수처 안내.',top('개인정보 안내','공개 자료와 신청·문의 시 확인할 내용을 안내합니다.','Contact Us')+'<div class="shell page-body">'+privacy+'</div>')
 
 def html_page(path,data):
-    return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(data['title'])} | LINKUS</title><meta name="description" content="{e(data['desc'])}"><meta name="theme-color" content="#002555"><meta property="og:type" content="website"><meta property="og:site_name" content="LINKUS"><meta property="og:title" content="{e(data['title'])}"><meta property="og:description" content="{e(data['desc'])}"><meta property="og:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="LinkUs 링커스 로고"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:url" content="https://linkus.ai.kr{path}"><link rel="canonical" href="https://linkus.ai.kr{path}"><link rel="icon" href="{MARK}" type="image/svg+xml"><link rel="apple-touch-icon" href="{SHARE}"><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head><body>{header()}<main id="content" tabindex="-1">{data['body']}</main>{footer()}</body></html>'''
+    return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(data['title'])} | LINKUS</title><meta name="description" content="{e(data['desc'])}"><meta name="theme-color" content="#002555"><meta property="og:type" content="website"><meta property="og:site_name" content="LINKUS"><meta property="og:title" content="{e(data['title'])}"><meta property="og:description" content="{e(data['desc'])}"><meta property="og:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="LinkUs 링커스 로고"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:url" content="https://linkus.ai.kr{path}"><link rel="canonical" href="https://linkus.ai.kr{path}"><link rel="icon" href="{MARK}" type="image/svg+xml"><link rel="apple-touch-icon" href="{SHARE}"><link rel="stylesheet" href="/app.css?v={ASSET_VERSION}"><script src="/app.js?v={ASSET_VERSION}" defer></script></head><body>{header()}<main id="content" tabindex="-1">{data['body']}</main>{footer()}</body></html>'''
 
 def standalone():
     # The downloadable file must remain readable when a file viewer blocks scripts.
@@ -401,8 +406,8 @@ document.documentElement.classList.add('has-script');
     script=bootstrap+(DIST/'app.js').read_text()
     home=html_page('/',{'title':PAGES['/']['title'],'desc':PAGES['/']['desc'],'body':fallback})
     home=home.replace(header(),embed(static_header)).replace(footer(),embed(footer()))
-    home=home.replace('<link rel="stylesheet" href="/app.css">','<style>'+css+'</style>')
-    home=home.replace('<script src="/app.js" defer></script>','')
+    home=home.replace(f'<link rel="stylesheet" href="/app.css?v={ASSET_VERSION}">','<style>'+css+'</style>')
+    home=home.replace(f'<script src="/app.js?v={ASSET_VERSION}" defer></script>','')
     home=re.sub(r'<meta property="og:[^>]+>|<meta name="twitter:[^>]+>|<link rel="canonical"[^>]+>|<link rel="icon"[^>]+>|<link rel="apple-touch-icon"[^>]+>','',home)
     home=home.replace('</body>','<template id="font-license">'+e((DIST/'assets/Pretendard-LICENSE.txt').read_text())+'</template><script>'+script+'</script></body>')
     out=ROOT.parent/'링커스_홈페이지_운영준비본_v0.16.html'
