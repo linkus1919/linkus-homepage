@@ -67,18 +67,18 @@ body{font-size:16px}
 .story-project+h3{margin-top:12px}
 .story-read{align-self:flex-start;margin:0 0 24px}
 /* Career cards: the story leads, profile information stays secondary. */
-.story-card.story-card--career{border:1px solid #dce4e9;border-radius:16px;align-self:start}
-.story-card--career .story-body{padding:30px}
-.story-career-profile{min-height:56px}
-.story-career-profile .story-identity{margin:0 0 5px;color:#63798a;font-size:13px;font-weight:650;line-height:1.7;letter-spacing:.01em}
-.story-career-profile .story-current{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;margin:0;color:#195b87;font-size:16px;font-weight:700;line-height:1.7}
+.story-card.story-card--career{border:1px solid #dce4e9;border-top:3px solid #69afe0;border-radius:18px;align-self:start}
+.story-card--career .story-body{padding:36px 40px 32px}
+.story-career-profile{min-height:89px;padding-bottom:24px;border-bottom:1px solid #dce4e9}
+.story-career-profile .story-identity{margin:0 0 10px;color:#63798a;font-size:14px;font-weight:600;line-height:1.6;letter-spacing:.01em}
+.story-career-profile .story-current{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:3px;margin:0;color:#195b87;font-size:18px;font-weight:700;line-height:1.7}
 .story-career-profile .story-previous{color:#63798a;font-size:13px;font-weight:400;line-height:1.7;white-space:nowrap}
-.story-card.story-card--career h3{margin:22px 0 15px;font-size:24px;font-weight:750;line-height:1.45;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
-.story-keywords{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
-.story-keywords li{background:#eaf4ff;border-radius:5px;padding:5px 9px;color:#286494;font-size:12px;line-height:1.5;font-weight:600}
-.story-card--career .story-body>.story-excerpt{margin:0 0 22px;font-size:16px;line-height:1.8;color:#526473;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:5.4em}
-.story-full{margin:0;border-top:1px solid #e8edf1;padding-top:8px}
-.story-full>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;color:#276d9f;font-weight:650;font-size:14px;gap:12px}
+.story-card.story-card--career h3{margin:28px 0 18px;min-height:3em;font-size:24px;font-weight:750;line-height:1.5;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+.story-keywords{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:7px}
+.story-keywords li{background:#eaf4ff;border-radius:6px;padding:6px 10px;color:#286494;font-size:13px;line-height:1.5;font-weight:600}
+.story-card--career .story-body>.story-excerpt{margin:0 0 30px;font-size:16px;line-height:1.9;color:#526473;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:5.7em}
+.story-full{margin:0;border-top:1px solid #e8edf1;padding-top:12px}
+.story-full>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;color:#276d9f;font-weight:650;font-size:15px;gap:12px}
 .story-full>summary::-webkit-details-marker{display:none}
 .story-full .story-toggle-icon{font-size:21px;font-weight:400;transition:transform .15s}
 .story-full .story-toggle-close{display:none}
@@ -89,7 +89,7 @@ body{font-size:16px}
 .story-full .story-text{padding-top:4px}
 .story-full .story-text p{font-size:16px;line-height:1.85}
 .story-card--career .story-credit{font-size:12px;line-height:1.7;margin-top:24px;padding-top:16px}
-@media(max-width:760px){.story-card--career .story-body{padding:24px}.story-career-profile{min-height:0}.story-card.story-card--career h3{font-size:22px;margin-top:20px}.story-career-profile .story-current{font-size:16px}.story-keywords li{font-size:12px;padding:4px 8px}}
+@media(max-width:760px){.story-card--career .story-body{padding:28px 24px 24px}.story-career-profile{min-height:0;padding-bottom:22px}.story-card.story-card--career h3{font-size:22px;min-height:0;margin-top:24px}.story-career-profile .story-current{font-size:17px}.story-keywords{margin-bottom:22px;gap:6px}.story-keywords li{font-size:12px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.story-full .story-toggle-icon{transition:none}}
 
 .stories-tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);margin-bottom:38px}
