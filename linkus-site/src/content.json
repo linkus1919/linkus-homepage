@@ -1,5 +1,11 @@
 {
-  "version": "0.16.10",
+  "version": "0.16.11",
+  "newyear_event": {
+    "starts_at": "2027-01-16T19:30:00+09:00",
+    "date_label": "2027년 1월 16일(토)",
+    "time_label": "오후 7시 30분",
+    "invitation_url": "https://linkus-thanks-2027.higgsfield.app"
+  },
   "updated": "2026-12-29",
   "people_date": "2026.12.27",
   "archive_metric": {
