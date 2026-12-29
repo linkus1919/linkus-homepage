@@ -319,11 +319,12 @@ def build_stories():
 def build_events():
     event=DATA['newyear_event']
     schedule=f'<time datetime="{e(event["starts_at"])}">{e(event["date_label"])} · {e(event["time_label"])}</time>'
+    venue='<p class="event-venue"><strong>장소</strong> · 아일랜드이너프 역삼점</p>'
     invitation=newyear_invitation()
     details='자세한 모임 안내는 초대장에서 확인해주세요' if event.get('invitation_enabled',False) else '초대장과 자세한 참가 안내는 준비가 끝나는 대로 공개합니다'
-    body=top('2027 신년회','함께했던 사람들과 안부를 나누고, 새로운 인연을 만나는 자리','Join Us')+'<div class="shell page-body"><section class="featured-event"><div><span class="pill">2027 LINKUS NEW YEAR</span><h2>오랜만의 안부,<br>새로운 만남</h2><p class="event-schedule">'+schedule+'</p><p>링커스의 새해 첫 만남을 준비하고 있어요<br>'+details+'</p><div class="buttons">'+invitation+a('OB·멘토 참여 안내','/join/ob/','button white')+'</div></div><div class="event-art"><span>LINKUS · NEW YEAR</span><b>다시 만나,<br>이어갑니다</b><span>2027</span></div></section></div>'
+    body=top('2027 신년회','함께했던 사람들과 안부를 나누고, 새로운 인연을 만나는 자리','Join Us')+'<div class="shell page-body"><section class="featured-event"><div><span class="pill">2027 LINKUS NEW YEAR</span><h2>오랜만의 안부,<br>새로운 만남</h2><p class="event-schedule">'+schedule+'</p>'+venue+'<p>링커스의 새해 첫 만남을 준비하고 있어요<br>'+details+'</p><div class="buttons">'+invitation+a('OB·멘토 참여 안내','/join/ob/','button white')+'</div></div><div class="event-art"><span>LINKUS · NEW YEAR</span><b>다시 만나,<br>이어갑니다</b><span>2027</span></div></section></div>'
     page('/events/newyear/','2027 신년회',f'링커스 2027 신년회 · {event["date_label"]} {event["time_label"]} · 초대장과 모임 안내',body)
-    page('/events/','모임·행사','링커스의 모임과 행사 안내',top('활동 밖에서도, 관계는 이어집니다','함께했던 사람을 다시 만나고, 새로운 경험을 나누는 자리입니다','Join Us')+'<div class="shell page-body"><div class="join-tile"><span class="eyebrow">2027 신년회</span><h2>오랜만의 안부, 새로운 만남</h2><p>'+schedule+'</p><p>'+details+'</p><div class="buttons">'+invitation+a('행사 안내 보기','/events/newyear/','button')+'</div></div></div>')
+    page('/events/','모임·행사','링커스의 모임과 행사 안내',top('활동 밖에서도, 관계는 이어집니다','함께했던 사람을 다시 만나고, 새로운 경험을 나누는 자리입니다','Join Us')+'<div class="shell page-body"><div class="join-tile"><span class="eyebrow">2027 신년회</span><h2>오랜만의 안부, 새로운 만남</h2><p>'+schedule+'</p>'+venue+'<p>'+details+'</p><div class="buttons">'+invitation+a('행사 안내 보기','/events/newyear/','button')+'</div></div></div>')
 
 FAQ=[
  ('링커스는 어떤 활동을 하나요?','현직자 인터뷰, 직무·산업 연구, AI·실무 프로젝트, 전문가 강연과 교류 활동을 합니다. 기수별 세부 프로그램은 해당 모집 공고에서 안내합니다.'),
