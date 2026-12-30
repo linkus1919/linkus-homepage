@@ -34,5 +34,5 @@
 #footer,footer{padding-bottom:max(100px,env(safe-area-inset-bottom))}
 @keyframes channel-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.channel-fab{right:16px;bottom:max(16px,env(safe-area-inset-bottom))}.channel-fab>summary{width:54px;height:54px}.channel-fab-panel{bottom:66px}.related-media-card{gap:12px;padding:14px}.related-media-copy strong{font-size:15px}.related-media-copy{font-size:13px}.related-media-card>img{width:108px}.related-media-symbol{flex-basis:40px;width:40px;height:40px}}
-@media(min-width:1024px){.channel-fab>summary{width:72px;height:72px}.channel-fab>summary svg{width:32px;height:32px}.channel-fab-panel{bottom:84px;max-height:calc(100dvh - 132px)}}
+@media(min-width:1024px){.channel-fab>summary{width:88px;height:88px}.channel-fab>summary svg{width:40px;height:40px}.channel-fab-panel{bottom:100px;max-height:calc(100dvh - 148px)}}
 @media(prefers-reduced-motion:reduce){.channel-fab-panel{animation:none}.channel-fab>summary,.related-media-card{transition:none}}
