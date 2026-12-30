@@ -1,5 +1,5 @@
 {
-  "version": "0.17.1",
+  "version": "0.17.2",
   "newyear_event": {
     "starts_at": "2027-01-16T19:00:00+09:00",
     "date_label": "2027년 1월 16일(토)",
@@ -17011,11 +17011,12 @@
       "title": "현직자에게 직접 물으며, 영업의 방향을 찾았습니다",
       "category": "취업·커리어 경험",
       "cohort": "1·2기",
-      "company": "",
-      "role": "",
-      "project": "영업 직무",
-      "profile_label": "1·2기 OB",
-      "previous_career": [],
+      "company": "KG이니시스",
+      "role": "영업",
+      "previous_career": [
+        "BGF리테일",
+        "멀티미디어링크"
+      ],
       "keywords": [
         "영업 현직자 컨택",
         "멘토 섭외·강연 운영",
