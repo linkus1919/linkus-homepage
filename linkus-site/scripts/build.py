@@ -199,6 +199,22 @@ def archive_cta():
 def page(path,title,desc,body):
     PAGES[path]={'title':copy_text(title),'desc':copy_text(desc),'body':clean_copy(body)}
 
+def home_stories():
+    groups = [
+        ('career-stories', '합격 수기', DATA.get('success_stories', [])[:3]),
+        ('activity-stories', '활동 후기', DATA['stories'][:3]),
+    ]
+    tabs = '<div class="stories-tabs" data-stories-tabs aria-label="후기 종류">'+''.join(
+        f'<a href="/stories/#{key}" id="tab-home-{key}" data-stories-tab="home-{key}">{label}</a>'
+        for key, label, _ in groups
+    )+'</div>'
+    panels = []
+    for key, label, items in groups:
+        contents = '<div class="story-grid">'+''.join(story(item, compact=True) for item in items)+'</div>'
+        more = '<div class="stories-more">'+a('더보기', '/stories/#'+key, 'button')+'<button type="button" data-stories-more hidden>더보기</button></div>'
+        panels.append(f'<section id="home-{key}" data-stories-panel aria-labelledby="tab-home-{key}">{contents}{more}</section>')
+    return '<section class="section" id="stories"><div class="shell"><div class="section-head"><div><h2>함께한 사람들에게<br>무엇이 남았을까요?</h2><p>취업으로 이어진 경험부터 함께 만든 프로젝트까지, OB들의 이야기</p></div></div><div data-stories-component>'+tabs+''.join(panels)+'</div></div></section>'
+
 def build_home():
     event=DATA['newyear_event']
     schedule=f'<time datetime="{e(event["starts_at"])}">{e(event["date_label"].removeprefix("2027년 "))} {e(event["time_label"])}</time>'
@@ -213,7 +229,7 @@ def build_home():
     projects=section('우리가 직접<br>만든 것들.','20기 AI:Shoot! 수상 프로젝트를 소개합니다.',cards(DATA['projects'][:3],'projects'),'',('프로젝트 더 보기','/projects/'))
     growth='<div class="growth-layout"><div class="growth-copy"><span class="eyebrow">HOW WE WORK</span><h2>궁금한 일을<br>해본 일로 만드는 과정.</h2><p>진로를 처음부터 정해올 필요는 없습니다. 알아보고, 만나보고, 직접 해보며 내 방향을 좁혀갑니다.</p></div><div class="growth-steps">'+''.join(f'<div class="growth-step"><span class="step-icon">{i}</span><div><h3>{t}</h3><p>{d}</p></div></div>' for i,t,d in [('1','궁금한 직무를 조사합니다','직무와 산업의 변화를 살피고, 현직자에게 묻고 싶은 질문을 만듭니다.'),('2','직접 만나 가설을 확인합니다','인터뷰와 실무 피드백을 통해, 내가 생각한 일과 실제 일의 차이를 알아갑니다.'),('3','AI로 해결책을 만들어봅니다','인터뷰에서 찾은 문제를 개인·팀 프로젝트로 풀어보고, 피드백을 받아 개선합니다.')])+'</div></div>'
     journey='<section class="section bluewash"><div class="shell">'+growth+'</div></section>'
-    stories=section('함께한 사람들에게<br>무엇이 남았을까요?','프로젝트를 함께한 YB와 OB가 직접 들려주는 이야기', '<div class="story-grid">'+''.join(story(x, compact=True) for x in DATA['stories'][:3])+'</div>','',('활동 후기 보기','/stories/'))
+    stories=home_stories()
     activities=section('강의실 밖에서도, 함께','기업을 찾아가고, 동문과 만나고, 팀으로 도전합니다',cards([next(x for x in DATA['programs'] if x['source_record']==i) for i in [4012,3881,4386]],'programs'),'soft',('기수별 프로그램 보기','/programs/'))
     join=section('지금 내 자리에서,<br>링커스와 함께.','처음 탐색하는 학생도, 현장의 경험을 나누고 싶은 사람도 만날 수 있습니다.',join_tiles(),'soft')
     page('/','링커스 — 우리가 연결되어 서로의 기회가 되는 곳','현직자 인터뷰, 직무·산업 연구, AI·실무 프로젝트와 동문·멘토 네트워크. 2016년부터 이어온 커리어 커뮤니티 링커스.',banner+hero+proof+strip+featured+projects+journey+moments()+activities+stories+sponsor_section(globals(),compact=True)+join)
