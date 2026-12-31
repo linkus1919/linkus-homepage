@@ -12,6 +12,7 @@ def network_hero(c):
       <div class="network-hero-head"><div><h1>20기 동안 쌓아온<br>사람과 경험의 연결</h1>
       <p>관심 있는 일을 먼저 해본 사람에게 묻고,<br>다음 도전을 함께할 동료를 만납니다</p></div>
       <div class="network-hero-action">'''+a('나도 함께하기','/join/ob/','button')+'''</div></div>
+      <nav class="brand-network-links" aria-label="링커스의 두 네트워크">'''+a('YB · Talent Network','/join/yb/','')+'''<span aria-hidden="true">↔</span>'''+a('OB · Professional Network','/join/ob/','')+'''</nav>
       <div class="network-scale">'''+c['stats']()+'''</div>
       </div></section>'''
 

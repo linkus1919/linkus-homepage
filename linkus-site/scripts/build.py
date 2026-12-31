@@ -235,13 +235,46 @@ def build_home():
     page('/','링커스 — 우리가 연결되어 서로의 기회가 되는 곳','현직자 인터뷰, 직무·산업 연구, AI·실무 프로젝트와 동문·멘토 네트워크. 2016년부터 이어온 커리어 커뮤니티 링커스.',banner+hero+proof+strip+featured+projects+journey+moments()+activities+stories+sponsor_section(globals(),compact=True)+join)
 
 def join_tiles():
-    return '<div class="join-grid"><article class="join-tile"><span class="overline">YB · 대학생</span><h3>나에게 맞는 일을<br>찾아보고 싶다면</h3><p>현직자와 대화하고 팀과 함께 만들며, 내 진로를 구체화합니다.</p>'+a('YB 모집 안내','/join/yb/','button primary')+'</article><article class="join-tile dark"><span class="overline">ALUMNI & MENTORS</span><h3>경험을 나누고<br>다음 기회를 함께한다면</h3><p>수료 동문과 외부 현직자가 각자의 경험으로 연결됩니다.</p>'+a('OB·멘토 참여 안내','/join/ob/','button white')+'</article></div>'
+    return '<div class="join-grid brand-join-grid"><article class="join-tile brand-join-tile"><span class="overline">YB · 대학생·취업 준비생</span><h3 lang="en">Talent Network</h3><p class="brand-join-promise">관심 있는 일을, 직접 해본 경험으로</p><p>현직자에게 실제 업무와 고민을 묻고, AI 프로젝트로 해결책을 만들며 나에게 맞는 진로와 역량을 키웁니다</p>'+a('YB 모집 안내','/join/yb/','button primary')+'</article><article class="join-tile dark brand-join-tile"><span class="overline">OB · 수료자와 함께하는 현직자·멘토</span><h3 lang="en">Professional Network</h3><p class="brand-join-promise">함께 쌓은 경험을, 다음 기회로</p><p>수료 후에도 일과 커리어의 고민을 나누고, 멘토링과 사이드 프로젝트로 서로의 다음 도전을 함께합니다</p>'+a('OB·멘토 참여 안내','/join/ob/','button white')+'</article></div>'
+
+def network_identity(kind):
+    name = 'Talent Network' if kind == 'yb' else 'Professional Network'
+    label = 'YB' if kind == 'yb' else 'OB'
+    return '<div class="network-identity"><span class="network-identity-badge">'+label+'</span><span lang="en">'+name+'</span></div>'
+
+def brand_networks():
+    return '''<section class="section brand-networks" id="networks" aria-labelledby="networks-title"><div class="shell">
+      <div class="section-head"><div><span class="eyebrow">THE LINKUS NETWORK</span><h2 id="networks-title">하나의 링커스,<br>두 개의 네트워크</h2><p>진로를 탐색하는 시작부터, 각자의 일을 넓혀가는 다음 도전까지<br>우리는 서로의 질문과 경험으로 연결됩니다</p></div></div>
+      <div class="brand-network-map">
+        <div class="brand-network-root">'''+logo(width=210)+'''<p>우리가 연결되어<br>서로의 기회가 되는 곳</p></div>
+        <div class="brand-network-branches">
+          <article class="brand-network-node brand-network-node--talent" aria-labelledby="talent-network-title">
+            <div class="brand-network-audience"><span>YB</span><p>대학생·취업 준비생</p></div>
+            <h3 id="talent-network-title" lang="en">Talent Network</h3>
+            <p class="brand-network-promise">관심 있는 일을, 직접 해본 경험으로</p>
+            <p class="brand-network-description">관심 분야의 현직자를 만나 실제 업무와 고민을 듣고, AI 프로젝트로 해결책을 만들어봅니다</p>
+            <ul class="brand-network-topics" aria-label="Talent Network 활동"><li>직무·산업 탐구</li><li>현직자 인터뷰</li><li>AI·실무 프로젝트</li></ul>
+            '''+a('YB 모집 안내 →','/join/yb/','text-link')+'''
+          </article>
+          <article class="brand-network-node brand-network-node--professional" aria-labelledby="professional-network-title">
+            <div class="brand-network-audience"><span>OB</span><p>링커스 활동을 수료한 사람들</p></div>
+            <h3 id="professional-network-title" lang="en">Professional Network</h3>
+            <p class="brand-network-promise">함께 쌓은 경험을, 다음 기회로</p>
+            <p class="brand-network-description">수료 후에도 서로의 일과 고민을 나누며, 멘토링과 프로젝트로 새로운 경험을 함께 쌓습니다</p>
+            <ul class="brand-network-topics" aria-label="Professional Network 활동"><li>커리어 교류</li><li>멘토링</li><li>사이드 프로젝트</li></ul>
+            '''+a('OB·멘토 참여 안내 →','/join/ob/','text-link')+'''
+          </article>
+        </div>
+        <div class="brand-network-bridge"><span class="brand-network-bridge-label">두 네트워크가 만나는 접점</span><ul><li>현직자 인터뷰</li><li>멘토링</li><li>YB × OB 프로젝트</li></ul></div>
+        <p class="brand-network-note">YB 활동을 수료한 뒤에도 OB로 인연을 이어갑니다<br>취업 여부와 관계없이 함께하며, 외부 현직자와 멘토에게도 열려 있습니다</p>
+      </div>
+    </div></section>'''
 
 def build_about():
     intro=top('나에게 맞는 일은,<br>직접 해보며 찾습니다.'.replace('<br>',' '),'링커스는 관심 있는 일을 직접 탐색하고, 함께 경험을 쌓는 커리어 커뮤니티입니다.','About Us')
     body='<div class="shell page-body"><div class="split"><div><span class="eyebrow">WHY LINKUS</span><h2>무엇을 좋아하고 잘하는지,<br>일의 현장에서 알아갑니다.</h2><p>검색만으로 알기 어려운 일이 있습니다. 관심 업계의 현직자를 만나 질문하고, 팀과 함께 조사하고 만들다 보면 내가 좋아하는 일과 더 잘하고 싶은 일이 구체적으로 보이기 시작합니다.</p><p>링커스는 2016년부터 이 탐색을 함께해왔습니다. 현직자 인터뷰와 직무·산업 연구, 프로젝트와 동문 교류를 이어왔고, 20기에는 AI를 직접 활용하는 개인·팀 프로젝트로 경험을 넓혔습니다.</p></div><div class="manifesto">나에게 맞는 일을 찾고,<br><em>AI·실무 역량</em>을 키워<br>취업·창업 등<br>수익 기회로 연결합니다.</div></div></div>'
     principles='<div class="principles">'+''.join(f'<article class="principle"><h3>{t}</h3><p>{d}</p></article>' for t,d in [('질문할 수 있는 환경','직무가 궁금한 사람이 먼저 질문하고, 경험 있는 사람이 실제 일의 이야기를 나눕니다.'),('해본 일로 남는 활동','조사와 인터뷰를 바탕으로 제안하고 만들어봅니다. 결과뿐 아니라 무엇을 바꿨는지도 남깁니다.'),('수료 이후에도 이어지는 관계','취업을 준비하는 동문, 현업에 있는 동문, 외부 멘토가 서로 다른 관점을 더합니다.')])+'</div>'
-    page('/about/','링커스 소개','나에게 맞는 일을 찾고 AI·실무 역량을 키우는 커뮤니티 링커스.',intro+body+section('직무 탐구에서 AI 프로젝트까지','20기는 현직자 인터뷰를 바탕으로 개인·팀 AI 프로젝트를 진행했습니다',activity_path()+'<div class="buttons activity-links">'+a('활동 소개 영상 보기 ↗','https://www.youtube.com/watch?v=gClkxai8kw4','button',True)+'</div>','soft',('프로젝트 살펴보기','/projects/'))+section('우리가 함께하는 방식','',principles)+section('지금까지 이어온 연결','',stats(),'soft',('걸어온 길 보기','/history/'))+section('직접 보고, 함께할 방법을 찾아보세요.','',join_tiles()))
+    page('/about/','링커스 소개','Talent Network(YB)와 Professional Network(OB)가 연결되는 커리어 커뮤니티 링커스',intro+brand_networks()+body+section('직무 탐구에서 AI 프로젝트까지','20기는 현직자 인터뷰를 바탕으로 개인·팀 AI 프로젝트를 진행했습니다',activity_path()+'<div class="buttons activity-links">'+a('활동 소개 영상 보기 ↗','https://www.youtube.com/watch?v=gClkxai8kw4','button',True)+'</div>','soft',('프로젝트 살펴보기','/projects/'))+section('우리가 함께하는 방식','',principles)+section('지금까지 이어온 연결','',stats(),'soft',('걸어온 길 보기','/history/'))+section('직접 보고, 함께할 방법을 찾아보세요.','',join_tiles()))
     build_history()
 
 def recognition_cards():
@@ -346,6 +379,7 @@ def build_events():
 
 FAQ=[
  ('링커스는 어떤 활동을 하나요?','현직자 인터뷰, 직무·산업 연구, AI·실무 프로젝트, 전문가 강연과 교류 활동을 합니다. 기수별 세부 프로그램은 해당 모집 공고에서 안내합니다.'),
+ ('Talent Network와 Professional Network는 어떻게 다른가요?','Talent Network는 YB가 직무를 탐색하고 현직자 인터뷰와 AI·실무 프로젝트로 경험을 쌓는 네트워크입니다. Professional Network는 활동을 수료한 OB가 기수를 넘어 교류하고 멘토링·프로젝트를 함께하는 네트워크입니다. 취업 준비 중인 OB도 함께하며, 외부 현직자와 멘토도 참여할 수 있습니다. 두 네트워크는 인터뷰와 멘토링, YB×OB 프로젝트로 연결됩니다'),
  ('아직 진로를 정하지 못했는데 참여할 수 있나요?','링커스는 관심 있는 일을 알아보고 직접 경험하며 진로를 구체화하는 커뮤니티입니다. 어떤 분야가 궁금한지부터 생각해보세요. 21기 지원 자격과 선발 기준은 최종 모집 공고에서 확인할 수 있습니다.'),
  ('개발을 모르거나 비전공자여도 참여할 수 있나요?','20기에는 비전공자도 각자의 수준에 맞춰 AI 프로젝트에 참여했습니다. 개발 경험만큼 관심 분야를 탐구하고 직접 시도하는 과정이 중요합니다. 다음 기수의 지원 자격과 세부 프로그램은 모집 공고에서 확인해주세요.'),
  ('지금 YB로 지원할 수 있나요?','21기 운영진은 2026년 12월 28일부터 2027년 1월 12일까지 모집합니다. 4개 팀에서 20명 내외를 선발하며, 운영진은 1~6월 활동합니다. 일반 멤버는 2월 중 별도 모집 예정입니다. 최신 안내는 YB 모집·지원 페이지에서 확인해주세요.'),
