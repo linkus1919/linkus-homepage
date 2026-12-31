@@ -21,6 +21,7 @@ ASSET_VERSION = hashlib.sha256(
 ).hexdigest()[:12]
 CHANNELS = DATA['channels']
 PAGES = {}
+INVITATION_DESTINATION = 'https://linkus-thanks-2027.higgsfield.app'
 
 def copy_text(value):
     """Remove terminal full stops without changing dates, URLs or decimals."""
@@ -218,7 +219,7 @@ def home_stories():
 def build_home():
     event=DATA['newyear_event']
     schedule=f'<time datetime="{e(event["starts_at"])}">{e(event["date_label"].removeprefix("2027년 "))} {e(event["time_label"])}</time>'
-    banner=f'<aside class="event-banner"><div class="shell"><strong>2027 신년회 · {schedule}</strong>'+a('행사 안내 →','/events/newyear/','')+'</div></aside>'
+    banner=f'<aside class="event-banner"><div class="shell"><strong>2027 신년회 · {schedule}</strong>'+(a('초대장 보기 →','/invite/','') if event.get('invitation_enabled', False) else a('행사 안내 →','/events/newyear/',''))+'</div></aside>'
     hero=home_hero(globals())
     shortcuts=[('현직자 인터뷰','/interviews/'),('직무·산업 연구','/research/'),('AI·실무 프로젝트','/projects/'),('동문·멘토 네트워크','/network/')]
     strip='<nav class="value-strip" aria-label="활동과 네트워크 바로가기"><div class="shell">'+''.join(a(label,href,'value-link') for label,href in shortcuts)+'</div></nav>'
@@ -377,6 +378,8 @@ def build_events():
     page('/events/newyear/','2027 신년회',f'링커스 2027 신년회 · {event["date_label"]} {event["time_label"]} · 초대장과 모임 안내',body)
     page('/events/','모임·행사','링커스의 모임과 행사 안내',top('활동 밖에서도, 관계는 이어집니다','함께했던 사람을 다시 만나고, 새로운 경험을 나누는 자리입니다','Join Us')+'<div class="shell page-body"><div class="join-tile"><span class="eyebrow">2027 신년회</span><h2>오랜만의 안부, 새로운 만남</h2><p>'+schedule+'</p>'+venue+'<p>'+details+'</p><div class="buttons">'+invitation+a('행사 안내 보기','/events/newyear/','button')+'</div></div></div>')
 
+    page('/invite/','2027 링커스 신년 네트워킹 초대장','2027년 1월 16일 토요일 오후 7시 · 아일랜드이너프 역삼점',top('감사함을 담아, 초대합니다','링커스 신년 네트워킹 초대장으로 연결하고 있어요','Join Us')+'<div class="shell page-body"><p>자동으로 열리지 않으면 아래 버튼을 눌러주세요</p>'+a('초대장 열기 ↗',INVITATION_DESTINATION,'button primary')+'</div>')
+
 FAQ=[
  ('링커스는 어떤 활동을 하나요?','현직자 인터뷰, 직무·산업 연구, AI·실무 프로젝트, 전문가 강연과 교류 활동을 합니다. 기수별 세부 프로그램은 해당 모집 공고에서 안내합니다.'),
  ('Talent Network와 Professional Network는 어떻게 다른가요?','Talent Network는 YB가 직무를 탐색하고 현직자 인터뷰와 AI·실무 프로젝트로 경험을 쌓는 네트워크입니다. Professional Network는 활동을 수료한 OB가 기수를 넘어 교류하고 멘토링·프로젝트를 함께하는 네트워크입니다. 취업 준비 중인 OB도 함께하며, 외부 현직자와 멘토도 참여할 수 있습니다. 두 네트워크는 인터뷰와 멘토링, YB×OB 프로젝트로 연결됩니다'),
@@ -399,11 +402,12 @@ def build_support():
     channeldata=[('cafe','네이버 카페','보고서와 발표자료, 활동 공지'),('instagram','인스타그램','모집 소식과 활동 현장'),('youtube','유튜브','멤버 인터뷰와 활동 영상'),('kakao','카카오톡 채널','참여·협력 문의와 공식 안내')]
     channelcards='<div class="channel-grid">'+''.join(f'<a class="channel" href="{CHANNELS[k]}" target="_blank" rel="noopener noreferrer"><span>LINKUS OFFICIAL ↗</span><h2>{t}</h2><p>{d}</p><strong>{"채널 구독·영상 보기" if k=="youtube" else "팔로우·소식 보기" if k=="instagram" else "채널 열기"}</strong></a>' for k,t,d in channeldata)+'</div>'
     page('/channels/','공식 채널','링커스 네이버 카페, 인스타그램, 유튜브, 카카오톡 공식 채널.',top('링커스의 다음 소식을 만나보세요.','글, 사진, 영상으로 쌓이는 활동 기록. 관심 있는 채널에서 함께해주세요.','Contact Us')+'<div class="shell page-body">'+channelcards+'</div>')
-    privacy='<article class="article-body privacy-copy"><h2>홈페이지에서 공개하는 정보</h2><p>활동 소개와 후기는 개인의 이름·연락처 등 식별 정보를 제외한 요약을 중심으로 제공합니다. 연락처와 내부 운영 명단은 공개하지 않습니다.</p><h2>신청·문의할 때의 안내</h2><p>신청은 연결된 구글폼에서, 문의는 링커스의 공식 채널에서 진행합니다. 개인정보를 입력하기 전에 해당 접수처의 수집 항목·이용 목적·보유 기간·동의 안내를 확인해주세요.</p><h2>링크된 외부 서비스</h2><p>네이버 카페, 인스타그램, 유튜브, 카카오톡, 구글폼으로 이동하면 각 서비스의 개인정보 처리방침이 적용됩니다.</p><h2>정정·삭제 요청</h2><p>공개된 활동 소개나 후기에 정정·삭제가 필요한 내용이 있다면 링커스 운영진에게 해당 페이지와 요청 사항을 알려주세요.</p><div class="buttons">'+a('운영진 문의',CHANNELS['kakao'],'button primary',True)+'</div></article>'
+    privacy='<article class="article-body privacy-copy"><h2>홈페이지에서 공개하는 정보</h2><p>활동 소개와 후기는 개인의 이름·연락처 등 식별 정보를 제외한 요약을 중심으로 제공합니다. 연락처와 내부 운영 명단은 공개하지 않습니다.</p><h2>신청·문의할 때의 안내</h2><p>신청은 각 참여·행사 페이지에 연결된 접수처에서, 문의는 링커스의 공식 채널에서 진행합니다. 개인정보를 입력하기 전에 해당 접수처의 수집 항목·이용 목적·보유 기간·동의 안내를 확인해주세요.</p><h2>링크된 외부 서비스</h2><p>네이버 카페, 인스타그램, 유튜브, 카카오톡, 구글폼으로 이동하면 각 서비스의 개인정보 처리방침이 적용됩니다.</p><h2>정정·삭제 요청</h2><p>공개된 활동 소개나 후기에 정정·삭제가 필요한 내용이 있다면 링커스 운영진에게 해당 페이지와 요청 사항을 알려주세요.</p><div class="buttons">'+a('운영진 문의',CHANNELS['kakao'],'button primary',True)+'</div></article>'
     page('/privacy/','개인정보 안내','링커스 홈페이지의 공개 자료와 신청·문의 접수처 안내.',top('개인정보 안내','공개 자료와 신청·문의 시 확인할 내용을 안내합니다.','Contact Us')+'<div class="shell page-body">'+privacy+'</div>')
 
 def html_page(path,data):
-    return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(data['title'])} | LINKUS</title><meta name="description" content="{e(data['desc'])}"><meta name="theme-color" content="#002555"><meta property="og:type" content="website"><meta property="og:site_name" content="LINKUS"><meta property="og:title" content="{e(data['title'])}"><meta property="og:description" content="{e(data['desc'])}"><meta property="og:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="LinkUs 링커스 로고"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:url" content="https://linkus.ai.kr{path}"><link rel="canonical" href="https://linkus.ai.kr{path}"><link rel="icon" href="{MARK}" type="image/svg+xml"><link rel="apple-touch-icon" href="{SHARE}"><link rel="stylesheet" href="/app.css?v={ASSET_VERSION}"><script src="/app.js?v={ASSET_VERSION}" defer></script></head><body>{header()}<main id="content" tabindex="-1">{data['body']}</main>{footer()}{floating_channels(CHANNELS)}</body></html>'''
+    redirect = f'<meta http-equiv="refresh" content="0; url={e(INVITATION_DESTINATION)}">' if path == '/invite/' else ''
+    return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(data['title'])} | LINKUS</title><meta name="description" content="{e(data['desc'])}">{redirect}<meta name="theme-color" content="#002555"><meta property="og:type" content="website"><meta property="og:site_name" content="LINKUS"><meta property="og:title" content="{e(data['title'])}"><meta property="og:description" content="{e(data['desc'])}"><meta property="og:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:alt" content="LinkUs 링커스 로고"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://linkus.ai.kr{SHARE}"><meta property="og:url" content="https://linkus.ai.kr{path}"><link rel="canonical" href="https://linkus.ai.kr{path}"><link rel="icon" href="{MARK}" type="image/svg+xml"><link rel="apple-touch-icon" href="{SHARE}"><link rel="stylesheet" href="/app.css?v={ASSET_VERSION}"><script src="/app.js?v={ASSET_VERSION}" defer></script></head><body>{header()}<main id="content" tabindex="-1">{data['body']}</main>{footer()}{floating_channels(CHANNELS)}</body></html>'''
 
 def standalone():
     # The downloadable file must remain readable when a file viewer blocks scripts.
