@@ -339,3 +339,27 @@
   window.addEventListener('hashchange',()=>showPage(false));
   showPage(true);
 })();
+
+// Aggregate events only. Never send the current URL or any form fields.
+;(() => {
+  if (location.origin !== 'https://linkus.ai.kr') return;
+  const count = event => {
+    try {
+      fetch('https://linkus-thanks-2027.higgsfield.app/api/count/' + event, {
+        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
+      }).catch(() => {});
+    } catch {}
+  };
+  if (location.pathname === '/' || location.pathname === '/index.html') {
+    count('home');
+    try {
+      if (!sessionStorage.getItem('linkusHomeSeen')) {
+        sessionStorage.setItem('linkusHomeSeen', '1');
+        count('home_tab');
+      }
+    } catch {}
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest?.('a[href="/invite/"], a[href="/invite"]')) count('invite_click');
+  }, true);
+})();
