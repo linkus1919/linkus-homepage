@@ -3,9 +3,9 @@
   "newyear_event": {
     "starts_at": "2027-01-16T19:00:00+09:00",
     "date_label": "2027년 1월 16일(토)",
-    "time_label": "오후 7시(예정)",
-    "invitation_enabled": false,
-    "invitation_url": "https://linkus-thanks-2027.higgsfield.app"
+    "time_label": "오후 7시",
+    "invitation_enabled": true,
+    "invitation_url": "https://linkus.ai.kr/invite/"
   },
   "updated": "2026-12-30",
   "people_date": "2026.12.27",
