@@ -206,6 +206,39 @@ body{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.moment-media img{transition:none}.moment-image-link:hover img{transform:none}}
 
+/* Stories: a visual introduction, then the written experiences and archive. */
+.stories-media--featured{margin:0 0 54px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.stories-media--archive{margin-top:64px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:106px}
+.stories-media-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.stories-media-heading h2{font-size:26px;line-height:1.35;letter-spacing:-.045em;margin:0 0 10px}
+.stories-media-heading p{color:var(--muted);font-size:16px;line-height:1.65;margin:0}
+.stories-media-heading>.text-link{flex-shrink:0;font-size:15px}
+.stories-media .moment-media{aspect-ratio:16/9}
+.stories-media .moment-media.instagram img{object-position:center bottom}
+.stories-media .moment-body{padding:22px}
+.stories-media .moment-body h3{font-size:21px}
+.stories-media .moment-body p{font-size:15px;line-height:1.65;margin:12px 0 20px}
+.stories-media .platform-tag{font-size:12px;margin-bottom:12px}
+.stories-media .moment-body .text-link{font-size:14px}
+.stories-media .moment-card{transition:box-shadow .2s,border-color .2s}
+.stories-media .moment-card:hover{border-color:#aac6d9;box-shadow:0 8px 25px #16364b0b}
+.stories-media-swipe{display:none}
+@media(max-width:760px){
+ .stories-media--featured{margin-bottom:36px;padding-bottom:30px}
+ .stories-media--archive{margin-top:44px;padding-top:30px;scroll-margin-top:90px}
+ .stories-media-heading{align-items:flex-start;gap:16px;margin-bottom:20px}
+ .stories-media-heading h2{font-size:23px}
+ .stories-media-heading p{font-size:14px}
+ .stories-media-heading>.text-link{font-size:13px;white-space:nowrap;margin-top:4px}
+ .stories-media-rail{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(83%,340px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:0 0 10px;overscroll-behavior-inline:contain}
+ .stories-media-rail>.moment-card{scroll-snap-align:start;min-width:0}
+ .stories-media-swipe{display:block;color:var(--muted);font-size:12px;margin:8px 0 0;text-align:right}
+ .stories-media .moment-body{padding:20px}
+ .stories-media .moment-body h3{font-size:21px}
+ .stories-media .moment-body p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.stories-media .moment-card{transition:none}.stories-media-rail{scroll-behavior:auto}}
+
 /* v0.6: dated recognition records and the activity path */
 .recognition-section{padding-bottom:36px}
 .recognition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}

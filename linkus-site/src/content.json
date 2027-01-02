@@ -1,5 +1,5 @@
 {
-  "version": "0.17.7",
+  "version": "0.17.8",
   "newyear_event": {
     "starts_at": "2027-01-16T19:00:00+09:00",
     "date_label": "2027년 1월 16일(토)",
@@ -17574,32 +17574,68 @@
     {
       "url": "https://www.youtube.com/watch?v=VQRw2UGeHWk",
       "title": "17기 멤버가 직접 말하는 링커스",
-      "description": "직무 탐색과 첫 발표, 사이드 프로젝트를 경험한 이야기"
+      "description": "직무 탐색과 첫 발표, 사이드 프로젝트를 경험한 이야기",
+      "image": "/assets/youtube-VQRw2UGeHWk.jpg",
+      "image_alt": "17기 멤버가 직접 말하는 링커스 공식 영상 썸네일",
+      "width": 480,
+      "height": 360,
+      "category": "17기 멤버 인터뷰",
+      "platform": "youtube"
     },
     {
       "url": "https://www.youtube.com/watch?v=ga8svjLWV6Y",
       "title": "17기 스태프가 직접 말하는 링커스",
-      "description": "프로그램을 만드는 보람과 운영 과정에서 마주한 고민"
+      "description": "프로그램을 만드는 보람과 운영 과정에서 마주한 고민",
+      "image": "/assets/youtube-ga8svjLWV6Y.jpg",
+      "image_alt": "17기 스태프가 직접 말하는 링커스 공식 영상 썸네일",
+      "width": 480,
+      "height": 360,
+      "category": "17기 운영진 인터뷰",
+      "platform": "youtube"
     },
     {
       "url": "https://www.youtube.com/watch?v=gClkxai8kw4",
       "title": "19기 운영진의 경험과 활동 안내",
-      "description": "직접 컨택한 경험, 수료 후 교류와 각 운영팀의 역할"
+      "description": "직접 컨택한 경험, 수료 후 교류와 각 운영팀의 역할",
+      "image": "/assets/youtube-gClkxai8kw4.jpg",
+      "image_alt": "19기 운영진의 경험과 활동 안내 공식 영상 썸네일",
+      "width": 480,
+      "height": 360,
+      "category": "19기 운영진 인터뷰",
+      "platform": "youtube"
     },
     {
       "url": "https://www.youtube.com/watch?v=WJFKIZSdYLs",
       "title": "13기 취업뒷담화",
-      "description": "현직자 인터뷰로 진로와 준비할 일을 구체화한 과정"
+      "description": "현직자 인터뷰로 진로와 준비할 일을 구체화한 과정",
+      "image": "/assets/youtube-WJFKIZSdYLs.jpg",
+      "image_alt": "13기 취업뒷담화 공식 영상 썸네일",
+      "width": 480,
+      "height": 360,
+      "category": "13기 활동 회고",
+      "platform": "youtube"
     },
     {
       "url": "https://www.youtube.com/watch?v=VgIo6yw8TFU",
       "title": "18기 링크로스, 함께 만든 결과",
-      "description": "UX/UI와 해외시장 분석 등 OB×YB 프로젝트 성과 발표"
+      "description": "UX/UI와 해외시장 분석 등 OB×YB 프로젝트 성과 발표",
+      "image": "/assets/youtube-VgIo6yw8TFU.jpg",
+      "image_alt": "18기 링크로스, 함께 만든 결과 공식 영상 썸네일",
+      "width": 480,
+      "height": 360,
+      "category": "18기 프로젝트",
+      "platform": "youtube"
     },
     {
       "url": "https://www.youtube.com/watch?v=UBrNoh_XYEA",
       "title": "20기 연결중 토크쇼",
-      "description": "브랜드팀 후기 속 촬영·편집 경험을 실제 결과물로 만나보기"
+      "description": "브랜드팀 후기 속 촬영·편집 경험을 실제 결과물로 만나보기",
+      "image": "/assets/youtube-UBrNoh_XYEA.jpg",
+      "image_alt": "20기 연결중 토크쇼 공식 영상 썸네일",
+      "width": 480,
+      "height": 360,
+      "category": "20기 토크쇼",
+      "platform": "youtube"
     }
   ],
   "activity_archives": [
@@ -17615,5 +17651,10 @@
       "label": "20기 수료식 활동 기록",
       "url": "https://www.instagram.com/linkus_official_/p/DhkSCcBI2XU/"
     }
+  ],
+  "activity_media_featured": [
+    "https://www.youtube.com/watch?v=FjqsJAPR9HY",
+    "https://www.youtube.com/watch?v=VgIo6yw8TFU",
+    "https://www.instagram.com/linkus_official_/p/DaNEfBfj8Mh/"
   ]
 }
