@@ -162,7 +162,9 @@ def story(item, compact=False):
     excerpt = '<p class="story-excerpt">'+e(item.get('summary', item['text'].split('\n')[0]))+'</p>'
     note = '<div class="story-credit"><span>'+e(item.get('credit_note','이름 비공개'))+'</span></div>'
     media = '<div class="story-detail-media">'+image+'</div>' if image else ''
-    reading = a('전문 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else '<details class="story-full"><summary><span class="story-toggle-open">전문 읽기</span><span class="story-toggle-close">접기</span><span class="story-toggle-icon" aria-hidden="true">+</span></summary><div class="story-text">'+paragraphs+'</div>'+media+note+'</details>'
+    references = ''.join('<p>'+a(ref['label']+' ↗', ref['url'], 'text-link', True)+'</p>' for ref in item.get('sources', []))
+    references = '<div class="story-text" aria-label="후기 원문과 관련 기록">'+references+'</div>' if references else ''
+    reading = a('전문 읽기 →', '/stories/#'+item['slug'], 'text-link story-read') if compact else '<details class="story-full"><summary><span class="story-toggle-open">전문 읽기</span><span class="story-toggle-close">접기</span><span class="story-toggle-icon" aria-hidden="true">+</span></summary><div class="story-text">'+paragraphs+'</div>'+media+references+note+'</details>'
     mode = ' story-card--compact' if compact else ''
     return f'<article class="story-card story-card--text story-card--editorial story-card--{kind}{mode}" id="{e(item["slug"])}" data-story-card tabindex="-1"><div class="story-body">{profile}<h3>{e(item["title"])}</h3>{keywords}{excerpt}{reading}</div></article>'
 
@@ -363,7 +365,10 @@ def build_stories():
     panels = []
     for key,label,title,description,items in groups:
         contents = '<div class="story-grid two">'+''.join(story(x) for x in items)+'</div>' if items else '<div class="stories-empty"><h3>새로운 합격 수기를 준비하고 있어요</h3><p>동문들이 보내준 이야기를 차례로 소개할게요</p></div>'
-        panels.append(f'<section id="{key}" data-stories-panel aria-labelledby="tab-{key}"><div class="stories-panel-heading"><h2>{title}</h2><p>{description}</p></div>{contents}<div class="stories-more"><button class="button" type="button" data-stories-more hidden>더보기</button></div></section>')
+        records = ''
+        if key == 'activity-stories':
+            records = related_media({'media': DATA.get('activity_media', [])}, a) + source_links({'sources': DATA.get('activity_archives', [])}, a)
+        panels.append(f'<section id="{key}" data-stories-panel aria-labelledby="tab-{key}"><div class="stories-panel-heading"><h2>{title}</h2><p>{description}</p></div>{contents}<div class="stories-more"><button class="button" type="button" data-stories-more hidden>더보기</button></div>{records}</section>')
     invite='<section class="archive-invite"><div><h2>다음 사람에게 내 경험을 나눠주세요</h2><p>활동하며 배운 점부터 취업을 준비한 과정까지, 짧은 이야기라도 좋아요</p></div>'+a('내 경험 전하기 ↗',CHANNELS['kakao'],'button primary',True)+'</section>'
     body=top('활동 후기와 합격 수기','링커스에서 어떤 경험을 했고, 그 경험은 어디로 이어졌을까요? 함께한 사람들의 이야기입니다','Join Us')+'<div class="shell page-body" data-stories-component>'+tabs+''.join(panels)+invite+'</div>'
     page('/stories/','활동 후기·합격 수기','링커스 멤버들의 활동 후기와 동문들의 합격 수기를 모아 읽어보세요',body)
